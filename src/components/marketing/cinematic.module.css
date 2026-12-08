@@ -622,9 +622,25 @@
   outline-offset: -4px;
 }
 
+.carouselTrack .applicationCard::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to bottom, #101010b3, #10101080 28%, transparent 65%);
+  content: "";
+}
+
 @media (hover: hover) {
+  .carouselTrack .applicationCard:not(:hover):not(:focus-visible)::before,
   .carouselTrack .applicationCard:not(:hover):not(:focus-visible) > :is(h3, svg) {
     opacity: 0;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carouselTrack .applicationCard:not(:focus-visible)::before,
+  .carouselTrack .applicationCard:not(:focus-visible) > :is(h3, svg) {
+    transition: opacity .2s ease-out;
   }
 }
 
