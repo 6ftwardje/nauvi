@@ -22,7 +22,7 @@ const navigation = [
       { label: "Koppelingen", href: "/platform#koppelingen", description: "Aansluiten op de tools van je team" },
     ],
     features: [
-      { image: photos.office, title: "Bekijk Company Brain", href: "/platform" },
+      { image: "/marketing/cinematic/company-brain-nav.webp", title: "Bekijk Company Brain", href: "/platform" },
       { image: agentPhotos.estimation, title: "Bekijk Nauvi Agents", href: "/agents" },
     ],
   },
