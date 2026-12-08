@@ -622,6 +622,12 @@
   outline-offset: -4px;
 }
 
+@media (hover: hover) {
+  .carouselTrack .applicationCard:not(:hover):not(:focus-visible) > :is(h3, svg) {
+    opacity: 0;
+  }
+}
+
 .site .applicationCard h3 {
   max-width: 17ch;
   color: inherit;
