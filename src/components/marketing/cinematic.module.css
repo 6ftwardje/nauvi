@@ -1342,6 +1342,12 @@
   }
 }
 
+@media (max-width: 580px) and (max-height: 740px) {
+  .site:has(> [aria-labelledby="cookie-title"]) .hero {
+    padding-top: calc(var(--nav-height) + 280px);
+  }
+}
+
 @media (max-width: 580px) {
   .announcement {
     font-size: var(--mobile-announcement-size, 11px);

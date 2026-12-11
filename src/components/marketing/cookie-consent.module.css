@@ -1,11 +1,12 @@
 .banner {
   position: fixed;
-  z-index: 30;
-  inset-inline: 12px;
-  inset-block-end: max(12px, env(safe-area-inset-bottom));
-  max-width: 400px;
-  margin-inline: auto;
-  max-height: calc(100dvh - 24px);
+  --banner-top: calc(var(--strip-height) + var(--nav-height) + 12px);
+  --banner-right: max(clamp(22px, 1.7vw, 34px), env(safe-area-inset-right));
+  z-index: 9;
+  inset-block-start: var(--banner-top);
+  inset-inline-end: var(--banner-right);
+  inline-size: min(400px, calc(100% - var(--banner-right) - max(12px, env(safe-area-inset-left))));
+  max-block-size: calc(100dvh - var(--banner-top) - max(12px, env(safe-area-inset-bottom)));
   overflow: auto;
   padding: 18px;
   border: 1px solid var(--border);
