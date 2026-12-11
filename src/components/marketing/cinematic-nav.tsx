@@ -31,6 +31,7 @@ const navigation = [
     links: applicationCategories.map(({ id, label, text }) => ({ label, href: `/toepassingen#${id}`, description: text })),
     features: [{ image: photos.site, title: "Van spraakbericht naar werfverslag", href: "/toepassingen/werfverslagen-maken" }],
   },
+  { id: "services", label: "Services", href: "/#services" },
   {
     id: "over", label: "Over Nauvi", href: "/over-nauvi",
     links: [

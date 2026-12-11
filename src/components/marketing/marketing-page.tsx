@@ -6,6 +6,8 @@ import { ArrowRight, CalendarDays, Check, Plus, RefreshCw, Video, X } from "luci
 import { calendlyEmbedUrl, marketingConfig } from "./site-config";
 import { NauviWordmark } from "./nauvi-brand";
 import { AboutChapter, ApplicationCarousel, ApplicationTabs, Hero, PlatformChapter, Statement, ToolLogos } from "./cinematic-home";
+import { ServicesStack } from "@/components/ui/services-stack";
+import { services } from "./cinematic-content";
 import { CinematicFooter, CinematicNav } from "./cinematic-nav";
 import s from "./marketing.module.css";
 import cinematic from "./cinematic.module.css";
@@ -105,6 +107,7 @@ export function MarketingShell({ children, className, darkHeader = false, closin
       {children ?? <>
         <Hero onBooking={openBooking} />
         <ToolLogos />
+        <ServicesStack services={services} />
         <ApplicationCarousel />
         <Statement />
         <PlatformChapter />

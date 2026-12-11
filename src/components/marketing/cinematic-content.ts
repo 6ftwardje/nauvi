@@ -160,3 +160,30 @@ export const integrations = [
   { id: "quickbooks", name: "QuickBooks", category: "Commerce" },
   { id: "zapier", name: "Zapier", category: "Automatisering" },
 ];
+
+export const services = [
+  {
+    id: "strategy",
+    title: "AI-strategie & advies",
+    text: "Waar verliest je team tijd, en welke taak loont om als eerste aan te pakken? We wegen per proces de kosten en de verwachte tijdwinst af. Samen leggen we de volgorde vast.",
+    capabilities: ["Analyse van je processen", "Businesscase per flow", "Roadmap in fases"],
+  },
+  {
+    id: "automation",
+    title: "AI-agenten & automatisering",
+    text: "Een aanvraag komt binnen in je mailbox. Je agent zoekt de klantgegevens op en zet een conceptofferte klaar. Een collega kijkt die na en beslist wanneer de offerte de deur uitgaat.",
+    capabilities: ["Mailbox, offertes en opvolging", "Koppeling met CRM en ERP", "Goedkeuring vóór verzending"],
+  },
+  {
+    id: "digital",
+    title: "Digitale producten & vindbaarheid",
+    text: "We bouwen websites waarop klanten snel vinden wat je aanbiedt. Met gerichte content en advertenties maken we je bedrijf vindbaar, ook in zoekmachines en de antwoorden van AI-assistenten.",
+    capabilities: ["Websites", "SEO, GEO en AEO", "Content en ads"],
+  },
+  {
+    id: "growth",
+    title: "Groei & prestaties",
+    text: "Welke lead heeft een opvolgbericht nodig? Welke offerte staat nog open? We brengen je verkooptraject in beeld, zodat je team gericht kan opvolgen en de omzetverwachting kan bijstellen.",
+    capabilities: ["Leadopvolging en sales", "Rapportage en forecasting", "Continue optimalisatie"],
+  },
+] as const;
