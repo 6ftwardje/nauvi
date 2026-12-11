@@ -56,6 +56,7 @@ type HeaderTone = "overlay" | "dark" | "light";
 
 export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; overlay: boolean }) {
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [tone, setTone] = useState<HeaderTone>(overlay ? "overlay" : "light");
@@ -68,6 +69,10 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
   const menuButton = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
   const focusRequest = useRef<string | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 901px)");
@@ -241,6 +246,7 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
           className={s.menuButton}
           type="button"
           ref={menuButton}
+          disabled={!mounted}
           onClick={() => setMobileOpen(current => !current)}
           aria-expanded={mobileOpen}
           aria-controls="nauvi-mobile-menu"
