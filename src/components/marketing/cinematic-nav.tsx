@@ -1,5 +1,6 @@
 "use client";
 
+import { FlowButton } from "@/components/ui/flow-button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -241,7 +242,7 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
           ))}
         </nav>
         <div className={s.headerActions}>
-          <button type="button" className={s.headerButton} onClick={book}>Plan een kennismaking</button>
+          <FlowButton onClick={book} onDark={tone !== "light" && !expanded} />
         </div>
         <button
           className={s.menuButton}
@@ -296,7 +297,7 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
         ))}
         <Link href="/careers" onClick={closeMenus}>Werken bij Nauvi <ArrowUpRight size={19} aria-hidden="true" /></Link>
         <Link href="/contact" onClick={closeMenus}>Contact <ArrowUpRight size={19} aria-hidden="true" /></Link>
-        <button type="button" className={s.darkButton} onClick={book}>Plan een kennismaking</button>
+        <FlowButton onClick={book} />
       </nav>
     </header>
   );

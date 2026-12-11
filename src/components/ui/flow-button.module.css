@@ -1,0 +1,93 @@
+.button[data-on-dark] {
+  --flow-ink: var(--nauvi-blue);
+  --flow-focus: var(--nauvi-blue);
+  --flow-surface: transparent;
+  --flow-border: var(--nauvi-blue);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  overflow: hidden;
+  padding: 10px 32px;
+  border: 1.5px solid var(--flow-border);
+  border-radius: 100px;
+  background: var(--flow-surface);
+  color: var(--flow-ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .6s, border-radius .6s cubic-bezier(.23, 1, .32, 1), color .25s, transform .2s;
+}
+
+.button[data-on-dark="true"] {
+  --flow-surface: #fff;
+  --flow-focus: var(--nauvi-blue-light);
+  --flow-border: #fff;
+}
+
+.button[data-on-dark]:focus-visible {
+  outline: 2px solid var(--flow-focus);
+  outline-offset: 3px;
+  transition: none;
+}
+
+.label {
+  position: relative;
+  transform: translateX(-8px);
+  transition: transform .8s ease-out;
+}
+
+.circle {
+  position: absolute;
+  z-index: -1;
+  width: 110%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--flow-ink);
+  opacity: 0;
+  transform: scale(.06);
+  transition: transform .8s cubic-bezier(.19, 1, .22, 1), opacity .3s;
+}
+
+.incoming,
+.outgoing {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  transition: left .8s cubic-bezier(.34, 1.56, .64, 1), right .8s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.incoming { left: -25%; }
+.outgoing { right: 12px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .button[data-on-dark]:hover {
+    border-color: transparent;
+    border-radius: 12px;
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .button:hover .label { transform: translateX(8px); }
+  .button:hover .circle { opacity: 1; transform: scale(1); }
+  .button:hover .incoming { left: 12px; }
+  .button:hover .outgoing { right: -25%; }
+}
+
+.button:active { transform: scale(.95); }
+
+@media (prefers-reduced-motion: reduce) {
+  .button[data-on-dark],
+  .button * {
+    transition: none;
+  }
+
+  .button:active { transform: none; }
+}

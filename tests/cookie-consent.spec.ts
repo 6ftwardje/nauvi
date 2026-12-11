@@ -9,7 +9,7 @@ test("the Calendly embed requires consent and stays blocked after withdrawal", a
 
   await page.goto("/");
   const banner = page.getByRole("region", { name: "Cookie-instellingen" });
-  const booking = page.getByRole("banner").getByRole("button", { name: "Plan een kennismaking", exact: true });
+  const booking = page.getByRole("banner").getByRole("button", { name: "Maak je bedrijf toekomstklaar", exact: true });
   const dialog = page.getByRole("dialog");
   const calendar = page.locator("iframe[src^='https://calendly.com/']");
   const settings = page.getByRole("contentinfo").getByRole("button", { name: "Cookie-instellingen" });

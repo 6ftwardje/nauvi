@@ -6,7 +6,7 @@ test("Nauvi keeps its public homepage free of login links", async ({ page }) => 
   await expect(page.getByRole("banner").getByRole("link", { name: "Nauvi startpagina" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Geef het werk dat blijft liggen uit handen.");
   await expect(page.locator('a[href="/app"]')).toHaveCount(0);
-  await expect(page.getByRole("banner").getByRole("button", { name: "Plan een kennismaking", exact: true })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("button", { name: "Maak je bedrijf toekomstklaar", exact: true })).toBeVisible();
   const hero = page.getByRole("region", { name: "Geef het werk dat blijft liggen uit handen." });
   await expect(hero.getByRole("button")).toHaveCount(0);
   await expect(hero.getByRole("link", { name: "Ontdek Nauvi" })).toHaveAttribute("href", "/platform");
