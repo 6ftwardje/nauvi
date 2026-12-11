@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play,
+  ArrowLeft, ArrowRight, ArrowUpRight,
 } from "lucide-react";
 import { motion, useInView, useReducedMotion, useScroll, type MotionStyle } from "motion/react";
 import { BrainField } from "./brain-field";
@@ -14,7 +14,7 @@ import s from "./cinematic.module.css";
 
 const heroMotionQuery = "(prefers-reduced-motion: reduce)";
 
-export function Hero({ onBooking }: { onBooking: () => void }) {
+export function Hero() {
   const section = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const inView = useInView(section);
@@ -75,19 +75,10 @@ export function Hero({ onBooking }: { onBooking: () => void }) {
         <div className={s.heroAside}>
           <p>Nauvi legt vast hoe je bedrijf werkt en bouwt AI-agents die taken voor je uitvoeren.</p>
           <div className={s.actions}>
-            <button className={s.lightButton} type="button" onClick={onBooking}>Plan een kennismaking</button>
             <Link className={s.outlineLight} href="/platform">Ontdek Nauvi</Link>
           </div>
         </div>
       </div>
-      {!unavailable && <button
-        className={s.mediaControl}
-        type="button"
-        onClick={() => setPlaying(current => !current)}
-        aria-label={playing ? "Beeldwissel pauzeren" : "Beeldwissel afspelen"}
-      >
-        {playing ? <Pause size={15} aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
-      </button>}
     </section>
   );
 }

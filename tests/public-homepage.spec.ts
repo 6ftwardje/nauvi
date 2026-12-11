@@ -6,7 +6,10 @@ test("Nauvi keeps its public homepage free of login links", async ({ page }) => 
   await expect(page.getByRole("banner").getByRole("link", { name: "Nauvi startpagina" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Geef het werk dat blijft liggen uit handen.");
   await expect(page.locator('a[href="/app"]')).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Plan een kennismaking", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("button", { name: "Plan een kennismaking", exact: true })).toBeVisible();
+  const hero = page.getByRole("region", { name: "Geef het werk dat blijft liggen uit handen." });
+  await expect(hero.getByRole("button")).toHaveCount(0);
+  await expect(hero.getByRole("link", { name: "Ontdek Nauvi" })).toHaveAttribute("href", "/platform");
 });
 
 test("login redirects to Synaps and forwards only invitation parameters", async ({ request }) => {
@@ -142,7 +145,7 @@ test("reduced motion leaves the hero poster in place without loading video", asy
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const video = page.locator("main video");
-  await expect(page.getByRole("button", { name: "Beeldwissel afspelen" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Beeldwissel/ })).toHaveCount(0);
   await expect(video).not.toHaveAttribute("src", /./);
   await expect(page.getByRole("heading", { level: 1 }).locator("span").first()).toHaveCSS("opacity", "1");
 });

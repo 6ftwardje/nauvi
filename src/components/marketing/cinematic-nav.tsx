@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { NauviWordmark } from "./nauvi-brand";
 import { agentPhotos, applicationCategories, photos } from "./cinematic-content";
+import cookieStyles from "./cookie-consent.module.css";
 import s from "./cinematic.module.css";
 
 const solutions = [
@@ -301,7 +302,7 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
   );
 }
 
-export function CinematicFooter({ onBooking }: { onBooking: () => void }) {
+export function CinematicFooter({ onBooking, onCookieSettings }: { onBooking: () => void; onCookieSettings: () => void }) {
   return (
     <footer className={s.footer} id="demo" data-nav-tone="dark">
       <div className={s.footerMain}>
@@ -328,6 +329,7 @@ export function CinematicFooter({ onBooking }: { onBooking: () => void }) {
           <Link href="/#vragen">Veelgestelde vragen</Link>
           <Link href="/contact">Contact</Link>
           <Link href="/privacy">Privacy</Link>
+          <button type="button" className={cookieStyles.footerButton} onClick={onCookieSettings}>Cookie-instellingen</button>
         </nav>
       </div>
       <div className={s.footerWordmark} aria-hidden="true"><NauviWordmark /></div>

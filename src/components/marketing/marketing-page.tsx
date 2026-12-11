@@ -9,6 +9,7 @@ import { AboutChapter, ApplicationCarousel, ApplicationTabs, Hero, PlatformChapt
 import { ServicesStack } from "@/components/ui/services-stack";
 import { services } from "./cinematic-content";
 import { CinematicFooter, CinematicNav } from "./cinematic-nav";
+import { CookieBanner, readCookieChoice, saveCookieChoice, type CookieChoice } from "./cookie-consent";
 import s from "./marketing.module.css";
 import cinematic from "./cinematic.module.css";
 import brain from "./brain-platform.module.css";
@@ -81,8 +82,20 @@ export function MarketingShell({ children, className, darkHeader = false, closin
   const [booking, setBooking] = useState(false);
   const [calendarVersion, setCalendarVersion] = useState(0);
   const dialog = useRef<HTMLDialogElement>(null);
+  const [cookieChoice, setCookieChoice] = useState<CookieChoice | null>();
+  const [editingCookies, setEditingCookies] = useState(false);
+  const cookieHeading = useRef<HTMLHeadingElement>(null);
+  const cookieTrigger = useRef<HTMLElement | null>(null);
   const embed = booking ? calendlyEmbedUrl(marketingConfig.calendlyUrl) : undefined;
   const home = children === undefined;
+
+  useEffect(() => {
+    setCookieChoice(readCookieChoice());
+  }, []);
+
+  useEffect(() => {
+    if (editingCookies) cookieHeading.current?.focus();
+  }, [editingCookies]);
 
   useEffect(() => {
     if (!booking) return;
@@ -100,12 +113,30 @@ export function MarketingShell({ children, className, darkHeader = false, closin
     dialog.current?.close();
   }
 
+  function openCookieSettings() {
+    closeBooking();
+    cookieTrigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setEditingCookies(true);
+    cookieHeading.current?.focus();
+  }
+
+  function chooseCookies(choice: CookieChoice) {
+    saveCookieChoice(choice);
+    setCookieChoice(choice);
+    setEditingCookies(false);
+    cookieTrigger.current?.focus();
+    cookieTrigger.current = null;
+  }
+
   return <div className={`${s.page} ${cinematic.site}${className ? ` ${className}` : ""}`}>
     <a className={s.skip} href="#main">Naar de inhoud</a>
+    {(cookieChoice === null || editingCookies) && (
+      <CookieBanner headingRef={cookieHeading} onChoice={chooseCookies} />
+    )}
     <CinematicNav overlay={home || darkHeader} onBooking={openBooking} />
     <main id="main">
       {children ?? <>
-        <Hero onBooking={openBooking} />
+        <Hero />
         <ToolLogos />
         <ServicesStack services={services} />
         <ApplicationCarousel />
@@ -125,7 +156,7 @@ export function MarketingShell({ children, className, darkHeader = false, closin
         <button className={cinematic.lightButton} type="button" onClick={openBooking}>Plan een kennismaking</button>
       </section>}
     </main>
-    <CinematicFooter onBooking={openBooking} />
+    <CinematicFooter onBooking={openBooking} onCookieSettings={openCookieSettings} />
     <dialog ref={dialog} className={s.bookingDialog} aria-labelledby="booking-title" onClose={() => setBooking(false)} onClick={e => { if (e.target === e.currentTarget) closeBooking(); }}>
       <button type="button" className={s.closeDialog} aria-label="Afspraakvenster sluiten" onClick={closeBooking}><X size={21} aria-hidden="true" /></button>
       <div className={s.bookingLayout}>
@@ -143,10 +174,17 @@ export function MarketingShell({ children, className, darkHeader = false, closin
           </div>
         </div>
         <div className={s.calendarArea}>
-          {booking && (embed ? <>
+          {booking && (embed && cookieChoice === "accepted" ? <>
             <iframe key={calendarVersion} src={embed} title="Kies een moment voor je kennismaking bij Nauvi" width="100%" height="700" />
             <button type="button" className={s.calendarReload} onClick={() => setCalendarVersion(version => version + 1)}><RefreshCw size={14} aria-hidden="true" />Agenda opnieuw laden</button>
-          </> : <div className={s.calendarPending}>
+          </> : embed ? <div className={s.calendarPending}>
+            <CalendarDays size={36} strokeWidth={1.3} aria-hidden="true" />
+            <h3>Kies een moment voor je kennismaking</h3>
+            <p>Je kunt rechtstreeks boeken bij Calendly of de agenda hier laden via je cookie-instellingen.</p>
+            <a className={s.button} href={marketingConfig.calendlyUrl}>Boek via Calendly <ArrowRight size={15} aria-hidden="true" /></a>
+            <button type="button" className={s.calendarReload} onClick={openCookieSettings}>Cookie-instellingen</button>
+            <a href={`mailto:${marketingConfig.contactEmail}`}>Maak een afspraak per e-mail</a>
+          </div> : <div className={s.calendarPending}>
             <CalendarDays size={36} strokeWidth={1.3} aria-hidden="true" />
             <h3>Online boeken is momenteel niet beschikbaar.</h3>
             <p>Probeer het later opnieuw.</p>

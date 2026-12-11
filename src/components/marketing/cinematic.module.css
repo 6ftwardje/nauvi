@@ -451,7 +451,7 @@
 
 .site .hero h1 {
   color: inherit;
-  font-size: clamp(60px, 6.05vw, 116px);
+  font-size: clamp(54px, 5.4vw, 104px);
   line-height: .99;
   letter-spacing: -.068em;
 }
@@ -462,7 +462,7 @@
 
 .heroAside p {
   max-width: 29ch;
-  font-size: clamp(16px, 1.38vw, 22px);
+  font-size: clamp(16px, 1.25vw, 20px);
   line-height: 1.32;
   text-wrap: pretty;
 }
@@ -475,26 +475,8 @@
   margin-top: 24px;
 }
 
-.hero .actions :is(button, a) {
+.hero .actions a {
   min-height: 49px;
-}
-
-.mediaControl {
-  position: absolute;
-  right: var(--edge);
-  bottom: 15px;
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid #ffffff79;
-  border-radius: 50%;
-  background: #14141466;
-  color: white;
-}
-
-.mediaControl:hover {
-  background: #111;
 }
 
 .tools {
@@ -1379,7 +1361,7 @@
   }
 
   .site .hero h1 {
-    font-size: clamp(46px, 11.4vw, 63px);
+    font-size: clamp(42px, 10.4vw, 57px);
   }
 
   .heroContent {
@@ -1394,7 +1376,7 @@
     margin-top: 17px;
   }
 
-  .hero .actions :is(button, a) {
+  .hero .actions a {
     min-height: 44px;
     padding-inline: 13px;
     font-size: 12px;

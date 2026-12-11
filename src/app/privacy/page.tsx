@@ -25,7 +25,13 @@ export default function PrivacyPage() {
         <section aria-labelledby="privacy-site">
           <h2 id="privacy-site">Websitebezoek</h2>
           <p>Netlify verwerkt technische gegevens bij je bezoek, zoals het IP-adres, het tijdstip en de gevraagde pagina. We hebben een gerechtvaardigd belang om de website bereikbaar te houden, storingen te onderzoeken en misbruik tegen te gaan.</p>
-          <p>Als je de agenda opent op deze website of via de boekingslink, kan Calendly cookies gebruiken. Informatie over die cookies en voorkeuren staat in de <a href="https://calendly.com/legal/privacy-notice">privacyverklaring van Calendly</a>.</p>
+        </section>
+
+        <section id="cookies" aria-labelledby="privacy-cookies">
+          <h2 id="privacy-cookies">Cookies</h2>
+          <p>De functionele cookie <code>nauvi_cookie_consent_v1</code> onthoudt 180 dagen of je cookies hebt geaccepteerd of geweigerd.</p>
+          <p>De ingebouwde agenda van Calendly wordt pas geladen wanneer je toestemming hebt gegeven en het afspraakvenster opent. Calendly ontvangt daarbij technische gegevens, zoals je IP-adres, en kan cookies gebruiken voor de boekingsdienst. De <a href="https://calendly.com/legal/privacy-notice">privacyverklaring van Calendly</a> beschrijft hoe Calendly je gegevens verwerkt.</p>
+          <p>Via Cookie-instellingen onderaan elke pagina kun je je keuze wijzigen of je toestemming intrekken. Daarmee blokkeer je de ingebouwde agenda. Eerder geplaatste Calendly-cookies kun je wissen via je browserinstellingen. Als je rechtstreeks naar Calendly gaat, gelden de cookie-instellingen van Calendly.</p>
         </section>
 
         <section aria-labelledby="privacy-booking">

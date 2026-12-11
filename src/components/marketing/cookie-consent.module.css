@@ -1,0 +1,64 @@
+.banner {
+  position: fixed;
+  z-index: 30;
+  inset-inline: 12px;
+  inset-block-end: max(12px, env(safe-area-inset-bottom));
+  max-width: 400px;
+  margin-inline: auto;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 8px 32px rgb(22 15 12 / 12%);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.banner .title {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.banner .policy {
+  display: inline-block;
+  margin-top: 6px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.actions button {
+  min-height: 44px;
+  padding: 8px;
+  border: 1px solid var(--espresso);
+  border-radius: 7px;
+  background: var(--white);
+  color: var(--espresso);
+  font-weight: 600;
+}
+
+.actions button:hover {
+  background: var(--bone);
+}
+
+.footerButton {
+  justify-self: start;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.footerButton:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
