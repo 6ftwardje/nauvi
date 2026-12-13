@@ -23,14 +23,14 @@
   object-position: center 55%;
 }
 
-.hero[aria-labelledby] a:first-child {
+.hero[aria-labelledby] a[href="/toepassingen"] {
   margin-inline-start: -6px;
   padding-inline: 6px;
   border-radius: 7px;
   transition: background-color .17s, color .17s;
 }
 
-.hero[aria-labelledby] a:first-child:is(:hover, :focus-visible) {
+.hero[aria-labelledby] a[href="/toepassingen"]:is(:hover, :focus-visible) {
   color: var(--ink);
   background: var(--linen);
 }

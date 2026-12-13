@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import {
   ArrowLeft, ArrowRight, ArrowUpRight,
 } from "lucide-react";
@@ -99,13 +99,18 @@ export function ToolLogos() {
 
 const carouselImageSizes = "(max-width: 523px) calc(100vw - 44px), (max-width: 580px) 92vw, (max-width: 900px) 53vw, (max-width: 1530px) 41vw, 620px";
 
-export function ApplicationCard({ application, sizes }: { application: typeof applications[number]; sizes: string }) {
+export function ApplicationCard({ application, sizes, children, eager = false }: {
+  application: typeof applications[number];
+  sizes: string;
+  children?: ReactNode;
+  eager?: boolean;
+}) {
   return (
     <Link className={s.applicationCard} href={`/toepassingen/${application.slug}`}>
-      <Image src={application.image} alt="" fill sizes={sizes} />
+      <Image src={application.image} alt="" fill sizes={sizes} loading={eager ? "eager" : "lazy"} />
       <h3>{application.title}</h3>
       <ArrowUpRight size={23} aria-hidden="true" />
-      <span>{application.category}</span>
+      <span>{children ?? application.category}</span>
     </Link>
   );
 }
@@ -145,12 +150,13 @@ export function ApplicationCarousel() {
       <div className={s.carouselHeader}>
         <RevealHeading id="carousel-heading" lines={["Welk werk kan Nauvi overnemen?"]} />
         <div className={s.carouselControls}>
+          <Link href="/toepassingen">Alle toepassingen <ArrowUpRight size={15} aria-hidden="true" /></Link>
           <button type="button" onClick={() => move(-1)} disabled={bounds.start} aria-label="Vorige toepassing" aria-controls="application-carousel"><ArrowLeft size={19} aria-hidden="true" /></button>
           <button type="button" onClick={() => move(1)} disabled={bounds.end} aria-label="Volgende toepassing" aria-controls="application-carousel"><ArrowRight size={19} aria-hidden="true" /></button>
         </div>
       </div>
       <div className={s.carouselTrack} id="application-carousel" ref={carousel}>
-        {applications.slice(0, 7).map(application => (
+        {applications.map(application => (
           <ApplicationCard key={application.slug} application={application} sizes={carouselImageSizes} />
         ))}
       </div>

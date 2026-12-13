@@ -24,8 +24,7 @@ export const applications = [
     title: "Offertes voorbereiden",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-quotation-preparation.webp",
-    description: "Een agent leest het bestek, haalt de posten eruit en past je prijslijsten en offertemodel toe.",
-    result: "Een conceptofferte die je team kan nakijken.",
+    description: "Nauvi koppelt de posten uit je bestek aan je prijslijst. Je ziet meteen welke bedragen kloppen met het tarief en waar nog een prijs ontbreekt.",
     seo: {
       title: "Bouwofferte voorbereiden vanuit je bestek | Nauvi",
       description: "Bekijk hoe een AI-agent bestekposten en je prijslijst omzet in een conceptofferte. Met een rekenvoorbeeld en controlepunten voor je team.",
@@ -36,8 +35,7 @@ export const applications = [
     title: "Van spraakbericht naar werfverslag",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-voice-to-report.webp",
-    description: "Spreek je update in op de werf. Een agent gebruikt je opname en werffoto’s om een verslag op te stellen volgens jullie werkwijze.",
-    result: "Een werfverslag met de afgesproken actiepunten.",
+    description: "Spreek na je rondgang in wat je zag. Nauvi zet je notitie en foto’s in een verslag met per actiepunt een naam en een deadline.",
     seo: {
       title: "Werfverslag maken met spraak en foto’s | Nauvi",
       description: "Maak een werfverslag uit spraak en foto’s. Beluister de werfnotitie, bekijk de actiepunten en download het ingevulde voorbeeld of het Word-sjabloon.",
@@ -45,69 +43,95 @@ export const applications = [
   },
   {
     slug: "leveranciers-vergelijken",
-    title: "Leveranciersoffertes vergelijken",
+    title: "Offertes van leveranciers vergelijken",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-supplier-comparison.webp",
-    description: "Een agent zet prijzen, aantallen, levertermijnen en uitsluitingen uit je leveranciersoffertes naast elkaar.",
-    result: "Je ziet de verschillen in één overzicht en kiest zelf bij wie je bestelt.",
+    description: "De laagste meterprijs is soms een afhaalprijs. Nauvi zet de kosten tot op de werf en de levertermijn per leverancier naast elkaar.",
+    seo: {
+      title: "Leveranciersoffertes vergelijken voor de bouw | Nauvi",
+      description: "Vergelijk twee prijzen voor gevelprofielen. Vul de transportprijs in en zie welke offerte voordeliger is en hoeveel tijd je aankoopteam kan winnen.",
+    },
   },
   {
     slug: "aanvragen-verwerken",
     title: "Van aanvraag naar dossier",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-project-dossier.webp",
-    description: "Een agent maakt van een mail of formulier een dossier en duidt aan welke info nog ontbreekt.",
-    result: "Je team heeft de aanvraag en de open vragen op één plek.",
+    description: "Een klant mailt een foto en een ruwe schatting van het werk. Nauvi opent een conceptdossier en zet de ontbrekende gegevens in een antwoord aan de klant.",
+    seo: {
+      title: "Van e-mail naar een volledig werfdossier | Nauvi",
+      description: "Volg een aanvraag voor een terrasrenovatie. Bekijk het dossier vóór en na het antwoord van de klant en bereken je tijdwinst per week.",
+    },
   },
   {
     slug: "leverbonnen-verwerken",
     title: "Leverbonnen verwerken per werf",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-delivery-notes.webp",
-    description: "Een agent leest foto’s van lever- en werkbonnen en stelt voor welke uren, materialen en aantallen bij welke werf horen.",
-    result: "Een registratie die je ploeg kan controleren.",
+    description: "Je ploeg fotografeert de bon. Nauvi zoekt de bestelling erbij en zet de aantallen per werf klaar. Schade of een tekort komt apart in beeld.",
+    seo: {
+      title: "Leverbonnen verwerken en controleren per werf | Nauvi",
+      description: "Vergelijk een levering van 24 dozen met de bestelbon. Bekijk de schademelding voor het magazijn en de leverancier en bereken je tijdwinst.",
+    },
   },
   {
     slug: "facturen-opvolgen",
     title: "Facturen voorbereiden en opvolgen",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-invoice-processing.webp",
-    description: "Een agent bereidt facturen voor op basis van goedgekeurde prestaties en houdt de vervaldagen bij.",
-    result: "Conceptfacturen en een overzicht van de vervaldagen.",
+    description: "Nauvi telt de goedgekeurde uren en materialen op voor je volgende factuur. Je ziet apart welke eerdere facturen nog openstaan.",
+    seo: {
+      title: "Facturatie in de bouw voorbereiden en opvolgen | Nauvi",
+      description: "Bekijk een conceptfactuur op basis van een werkbon. Controleer een vervallen factuur en test wat er verandert zodra de betaling binnenkomt.",
+    },
   },
   {
     slug: "offertes-opvolgen",
     title: "Openstaande offertes opvolgen",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-quotation-followup.webp",
-    description: "Een agent signaleert offertes die nog geen antwoord kregen en stelt met de klantafspraken erbij een opvolgbericht voor.",
-    result: "Een opvolgbericht dat klaarstaat voor nazicht.",
+    description: "Nauvi haalt de laatste offerte en je afspraak met de klant erbij. Op de afgesproken dag staat een persoonlijk opvolgbericht klaar voor nazicht.",
+    seo: {
+      title: "Openstaande bouwoffertes opvolgen | Nauvi",
+      description: "Bekijk het opvolgbericht bij een offerte voor vloer en plinten. Zie hoe een nieuwe klantmail de volgende stap verandert en bereken je tijdwinst.",
+    },
   },
   {
     slug: "meerwerken-signaleren",
     title: "Mogelijke meerwerken signaleren",
     category: "Werf & planning",
     image: "/marketing/cinematic/meerwerken.webp",
-    description: "Een agent vergelijkt mails en werfnotities met de offerte en brengt mogelijke meerwerken onder je aandacht.",
-    result: "Een overzicht van mogelijke meerwerken om zelf te beoordelen.",
+    description: "Een andere route voor de leidingen kan extra werk betekenen. Nauvi legt de werfnotitie naast de offerte en wijst aan wat je nog moet laten bevestigen.",
+    seo: {
+      title: "Meerwerken op de werf signaleren | Nauvi",
+      description: "Leg het goedgekeurde plan naast de voorgestelde omweg. Bekijk waar 14 meter extra leidingwerk vandaan komt en wat de projectleider nog nakijkt.",
+    },
   },
   {
     slug: "werfplanning-ondersteunen",
     title: "Conflicten in de werfplanning signaleren",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-planning-conflicts.webp",
-    description: "Een agent legt ploegbezetting, leveringen en werfvoortgang naast elkaar en signaleert wanneer die botsen.",
-    result: "Een voorstel voor een aangepaste planning.",
+    description: "De ploeg begint om acht uur. Het materiaal komt pas om één uur. Nauvi vindt het conflict en zoekt een vrij moment in de ploegplanning.",
+    seo: {
+      title: "Werfplanning afstemmen op leveringen en ploegen | Nauvi",
+      description: "Wissel tussen de oorspronkelijke planning en een voorstel bij een late levering. Bereken hoeveel tijd je planner per week kan uitsparen.",
+    },
   },
   {
     slug: "werfmarges-bewaken",
     title: "Werfmarges bewaken",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-site-margins.webp",
-    description: "Een agent vergelijkt het werfbudget met de geboekte uren, aankopen en kosten van onderaannemers.",
-    result: "Een overzicht van kostenafwijkingen per werf.",
+    description: "Nauvi vergelijkt geboekte uren, aankopen en onderaanneming met je budget. Je ziet welke posten uitlopen en wat dat doet met de marge op je werf.",
+    seo: {
+      title: "Werfmarge berekenen en kosten opvolgen | Nauvi",
+      description: "Bekijk de nacalculatie van een werf, test het effect van een extra materiaalkost op de marge en schat de tijdwinst voor je projectleider.",
+    },
   },
-];
+] as const;
+
+export type ApplicationSlug = typeof applications[number]["slug"];
 
 export const applicationCategories = [
   {

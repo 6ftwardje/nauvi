@@ -1,27 +1,50 @@
+import { FlowButton } from "@/components/ui/flow-button";
 import Image from "next/image";
 import Link from "next/link";
 import type { ComponentType, ReactNode } from "react";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Download, FileSpreadsheet, FileText, FileType } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, Check, ChevronDown, Download, FileSpreadsheet, FileText, FileType } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import type { ApplicationSlug } from "./cinematic-content";
+import { duration, guides } from "./application-guide";
+import { ApplicationTime } from "./application-time";
 import shared from "./cinematic.module.css";
 import s from "./application-examples.module.css";
 
 const demoImageSizes = "(max-width: 590px) calc(100vw - 44px), (max-width: 800px) 93vw, (max-width: 1260px) 40vw, 484px";
 
-export function ApplicationDemoHero({ title, description, image, className, imageSizes = demoImageSizes }: {
+export function TimeSummary({ slug }: { slug: ApplicationSlug }) {
+  const { weekly, plural, now, withNauvi } = guides[slug].time;
+  return (
+    <>
+      Voorbeeld bij {weekly} {plural} per week
+      <strong>{duration((now - withNauvi) * weekly)} tijdwinst</strong>
+    </>
+  );
+}
+
+export function ApplicationDemoHero({ slug, title, description, image, className, imageSizes = demoImageSizes }: {
+  slug: ApplicationSlug;
   title: string;
   description: string;
   image: string;
   className?: string;
   imageSizes?: string;
 }) {
+  const { now, withNauvi, singular } = guides[slug].time;
   return (
-    <section className={[s.hero, s.demoHero, className].filter(Boolean).join(" ")} aria-labelledby="application-title">
+    <section className={[s.hero, s.demoHero, s.applicationHero, className].filter(Boolean).join(" ")} aria-labelledby="application-title">
       <div className={s.heroCopy}>
         <Link className={`${shared.breadcrumb} ${s.backLink}`} href="/toepassingen"><ArrowLeft size={14} aria-hidden="true" />Alle toepassingen</Link>
         <h1 id="application-title">{title}</h1>
         <p>{description}</p>
-        <a className={shared.darkButton} href="#voorbeeld">Bekijk het voorbeeld <ArrowRight size={15} aria-hidden="true" /></a>
+        <div className={s.estimate}>
+          <TimeSummary slug={slug} />
+          <span>Van {now} naar {withNauvi} min per {singular}, inclusief nazicht.</span>
+        </div>
+        <div className={s.heroActions}>
+          <a className={shared.darkButton} href="#voorbeeld">Bekijk het voorbeeld <ArrowRight size={15} aria-hidden="true" /></a>
+          <a href="#tijdwinst">Bereken je tijdwinst <ArrowDown size={15} aria-hidden="true" /></a>
+        </div>
       </div>
       <div className={s.heroImage}>
         <Image src={image} alt="" fill sizes={imageSizes} loading="eager" fetchPriority="high" />
@@ -34,12 +57,13 @@ export type RelatedExample = { href: string; label: string };
 type ReviewItem = string | { title: string; detail: string; icon: LucideIcon };
 
 const demoStages = [
-  { id: "demo-invoer", label: "Invoer", description: "Bekijk de invoer" },
-  { id: "demo-concept", label: "Concept", description: "Lees het concept" },
-  { id: "demo-nazicht", label: "Controle", description: "Controleer het resultaat" },
+  { id: "demo-invoer", label: "Invoer" },
+  { id: "demo-concept", label: "Concept" },
+  { id: "demo-nazicht", label: "Controle" },
 ];
 
-export function DemoFrame({ title, intro, illustration, sources, output, review, bring, related, downloads, className, navigation: Navigation, detailed = false }: {
+export function DemoFrame({ slug, title, intro, illustration, sources, output, review, bring, related, downloads, className, navigation: Navigation }: {
+  slug: ApplicationSlug;
   title: string;
   intro?: string;
   illustration?: ReactNode;
@@ -51,12 +75,11 @@ export function DemoFrame({ title, intro, illustration, sources, output, review,
   downloads?: ReactNode;
   className?: string;
   navigation?: ComponentType<{ steps: typeof demoStages }>;
-  detailed?: boolean;
 }) {
-  const ContactArrow = detailed ? ArrowRight : ArrowUpRight;
+  const { time, heading, situations } = guides[slug];
 
   return (
-    <section className={[s.example, detailed && s.detailed, className].filter(Boolean).join(" ")} id="voorbeeld" aria-labelledby="example-title" tabIndex={Navigation ? -1 : undefined}>
+    <section className={[s.example, s.detailed, className].filter(Boolean).join(" ")} id="voorbeeld" aria-labelledby="example-title" tabIndex={-1}>
       <div className={s.intro}>
         <p className={s.label}>Productdemo · Fictief dossier</p>
         <h2 id="example-title">{title}</h2>
@@ -64,9 +87,9 @@ export function DemoFrame({ title, intro, illustration, sources, output, review,
         {illustration}
         {Navigation ? <Navigation steps={demoStages} /> : <nav aria-label="Stappen in de productdemo">
           <ol className={s.stageLinks}>
-            {demoStages.map(({ id, label, description }, index) => (
+            {demoStages.map(({ id, label }, index) => (
               <li key={id}>
-                <a href={`#${id}`}><span aria-hidden={detailed || undefined}>{detailed ? `0${index + 1}` : index + 1}</span>{detailed ? label : description}</a>
+                <a href={`#${id}`}><span aria-hidden="true">0{index + 1}</span>{label}</a>
               </li>
             ))}
           </ol>
@@ -79,13 +102,13 @@ export function DemoFrame({ title, intro, illustration, sources, output, review,
       </section>
       <section className={s.stage} id="demo-concept" aria-labelledby="demo-concept-title">
         <h3 id="demo-concept-title">Wat de agent voorbereidt</h3>
-        {detailed ? <div className={s.documentSurface}>{output}</div> : output}
+        <div className={s.documentSurface}>{output}</div>
       </section>
       <section className={s.review} id="demo-nazicht" aria-labelledby="demo-nazicht-title">
         <h3 id="demo-nazicht-title">Wat je team controleert</h3>
-        <ul role={detailed ? "list" : undefined}>
+        <ul role="list">
           {review.map(item => {
-            if (typeof item === "string") return <li key={item}>{detailed && <Check size={16} aria-hidden="true" />}{item}</li>;
+            if (typeof item === "string") return <li key={item}><Check size={16} aria-hidden="true" />{item}</li>;
             const { title, detail, icon: Icon } = item;
             return (
               <li key={title}>
@@ -98,13 +121,28 @@ export function DemoFrame({ title, intro, illustration, sources, output, review,
       </section>
 
       {downloads}
+      <ApplicationTime key={slug} example={time} />
+      <section className={s.situations} aria-labelledby="situations-title">
+        <div>
+          <p className={s.label}>Meer uit de praktijk</p>
+          <h3 id="situations-title">{heading}</h3>
+        </div>
+        <div>
+          {situations.map(([question, answer]) => (
+            <details key={question}>
+              <summary>{question}<ChevronDown size={18} aria-hidden="true" /></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
       <div className={s.nextStep}>
         <h2>Bespreek je eigen werkwijze</h2>
         <p>Neem {bring} mee naar een kennismaking. Samen bekijken we welke stap Nauvi kan overnemen en wie het resultaat controleert.</p>
         <div className={s.actions}>
-          <Link className={shared.darkButton} href="/contact">Plan een kennismaking <ContactArrow size={15} aria-hidden="true" /></Link>
-          <Link className={detailed ? s.secondaryAction : undefined} href="/werkwijze">Bekijk onze werkwijze <ArrowRight size={15} aria-hidden="true" /></Link>
-          <Link className={detailed ? s.secondaryAction : undefined} href={related.href}>{related.label} <ArrowRight size={15} aria-hidden="true" /></Link>
+          <FlowButton href="/contact" text="Plan een kennismaking" />
+          <Link className={s.secondaryAction} href="/werkwijze">Bekijk onze werkwijze <ArrowRight size={15} aria-hidden="true" /></Link>
+          <Link className={s.secondaryAction} href={related.href}>{related.label} <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
       </div>
     </section>

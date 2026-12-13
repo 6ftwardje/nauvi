@@ -42,7 +42,7 @@ export function QuoteExample() {
 
   return (
     <DemoFrame
-      detailed
+      slug="offertes-voorbereiden"
       className={s.quote}
       navigation={QuoteWorkflow}
       title="Een bouwofferte voorbereiden vanuit je bestek"

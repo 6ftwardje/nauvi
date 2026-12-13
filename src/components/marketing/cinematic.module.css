@@ -1145,17 +1145,6 @@
   object-fit: cover;
 }
 
-.applicationDetailPhoto {
-  position: relative;
-  overflow: clip;
-  background: #302b28;
-}
-
-.applicationDetailPhoto img {
-  object-fit: cover;
-  object-position: center 72%;
-}
-
 .detailSection,
 .brainSection,
 .applicationDirectory {
@@ -1216,11 +1205,6 @@
   gap: 22px;
 }
 
-.applicationDirectory .applicationCard {
-  --card-title-shade: linear-gradient(180deg, #101010b3, #101010a6 42%, transparent 66%);
-  aspect-ratio: 1.2;
-}
-
 .directoryGrid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1228,17 +1212,6 @@
 }
 
 @media (580px < width <= 900px) {
-  .applicationDirectory .applicationCard {
-    --card-title-shade: linear-gradient(180deg, #101010a6 54%, transparent 72%);
-    gap: 5px 6px;
-    padding: clamp(13px, 2vw, 18px);
-  }
-
-  .site .applicationDirectory .applicationCard h3 {
-    font-size: clamp(18px, 2.8vw, 25px);
-    overflow-wrap: anywhere;
-  }
-
   .applicationDirectory .applicationCard > svg {
     width: 16px;
     height: 16px;
@@ -1473,5 +1446,177 @@
 
   .applicationDirectory {
     gap: 43px;
+  }
+}
+
+.carouselControls > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-right: 10px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.carouselControls > a:hover {
+  text-decoration: underline;
+}
+
+.site .directoryIntro .subpageIntro {
+  max-width: calc(var(--chapter-width) + var(--edge) * 2);
+  margin-inline: auto;
+  padding-block: clamp(42px, 6vw, 85px) 0;
+}
+
+.directoryIntro .subpageIntro h1 {
+  max-width: none;
+  font-size: clamp(39px, 5.3vw, 76px);
+  text-wrap: balance;
+}
+
+.directoryIntro .subpageIntro p {
+  max-width: 65ch;
+  font-size: clamp(16px, 1.5vw, 20px);
+}
+
+.directoryIntro nav,
+.directoryLinks div {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.directoryIntro nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 8px;
+  padding: 8px 14px;
+  background: var(--linen);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.directoryIntro nav a:hover {
+  background: var(--bone);
+}
+
+.directoryIntro + .applicationDirectory {
+  padding-top: clamp(36px, 4.5vw, 64px);
+}
+
+.site .applicationDirectory h2 {
+  font-size: clamp(30px, 3.6vw, 46px);
+}
+
+.applicationDirectory .applicationCard {
+  --card-title-shade: linear-gradient(180deg, #101010c9, #1010107a 35%, transparent 58%);
+  aspect-ratio: 1.05;
+  padding: clamp(15px, 1.8vw, 24px);
+  gap: 10px;
+}
+
+.applicationDirectory .applicationCard::after {
+  background: var(--card-title-shade), linear-gradient(0deg, #080808ef, #101010b5 20%, transparent 47%);
+}
+
+.site .applicationDirectory .applicationCard h3 {
+  font-size: clamp(22px, 2.15vw, 30px);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.applicationDirectory .applicationCard span {
+  text-wrap: pretty;
+  justify-self: start;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.applicationCard strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(16px, 1.55vw, 20px);
+  font-weight: 550;
+}
+
+.site .directoryLinks {
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  gap: 14px;
+}
+
+@media (min-width: 1060px) {
+  .directoryGrid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .directoryGrid:has(> :nth-child(4)) .applicationCard {
+    aspect-ratio: .83;
+  }
+
+  .site .directoryGrid:has(> :nth-child(4)) h3 {
+    font-size: clamp(20px, 1.9vw, 25px);
+  }
+}
+
+@media (581px <= width < 1060px) {
+  .directoryGrid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (581px <= width <= 900px) {
+  .directoryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .directoryGrid:has(> :nth-child(3):last-child) > :first-child {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.1;
+  }
+}
+
+@media (max-width: 760px) {
+  .carouselHeader {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .carouselControls {
+    width: 100%;
+  }
+
+  .carouselControls > a {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 580px) {
+  .directoryIntro nav {
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .directoryIntro nav a {
+    justify-content: space-between;
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border);
+    padding-inline: 0;
+  }
+
+  .directoryIntro nav a::after {
+    content: "↓";
+  }
+
+  .directoryLinks a[href] {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }

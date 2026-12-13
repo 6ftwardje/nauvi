@@ -1,0 +1,191 @@
+.sources,
+:is(.message, .decision) h5 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.sources {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+
+:is(.message, .route, .agenda, .decision) h5 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.message,
+.decision {
+  display: grid;
+  gap: 6px;
+}
+
+.message {
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 9px;
+  background: var(--linen);
+}
+
+.message p span {
+  white-space: nowrap;
+}
+
+.shipment,
+.route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 4vw, 52px);
+  margin: 0;
+}
+
+.shipment {
+  padding-block: 0 clamp(16px, 2.5vw, 30px);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+
+.shipment > svg {
+  width: min(100%, 340px);
+  justify-self: center;
+  color: #a7a49a;
+  stroke-width: 1.2;
+}
+
+.damage {
+  --linen: var(--accent-tint);
+  --bone: #b7d4ff;
+  color: var(--accent);
+}
+
+.shipment figcaption {
+  display: grid;
+  gap: 8px;
+}
+
+.shipment figcaption > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.4;
+}
+
+.shipment figcaption > strong {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.shipment b,
+.route strong {
+  font: 400 clamp(27px, 3vw, 36px)/1.1 var(--display-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+
+.shipment b {
+  min-width: 2ch;
+  text-align: right;
+}
+
+.route {
+  margin-top: 6px;
+}
+
+.plan {
+  width: 100%;
+  background-color: var(--linen);
+  background-image: radial-gradient(var(--border) .8px, transparent .9px);
+  background-size: 12px 12px;
+  border-radius: 9px;
+}
+
+.plan [data-active] {
+  stroke: var(--border-strong);
+  stroke-width: 3;
+  transition: stroke .2s, stroke-width .2s;
+}
+
+.plan [data-active="true"] {
+  stroke: var(--accent);
+  stroke-width: 6;
+}
+
+.route strong {
+  display: block;
+  margin-block: 8px;
+  color: var(--accent);
+  font-size: clamp(38px, 5vw, 56px);
+}
+
+.agenda {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 3vw, 28px);
+  margin-block: 7px 12px;
+}
+
+.agenda h5 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.agenda dl,
+.agenda dd {
+  margin: 0;
+}
+
+.agenda dl > div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: clamp(9px, 1.6vw, 20px);
+  margin-top: 9px;
+}
+
+.agenda dt {
+  color: var(--label);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.agenda dd {
+  border-inline-start: 3px solid var(--border-strong);
+  border-radius: 3px 7px 7px 3px;
+  padding: 11px 12px;
+  line-height: 1.45;
+  background: var(--linen);
+  transition: background-color .18s, border-color .18s;
+}
+
+.placement dd {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  font-weight: 600;
+}
+
+.free dd {
+  border-inline-start-style: dashed;
+  background: transparent;
+  color: var(--label);
+}
+
+@media (max-width: 700px) {
+  .shipment,
+  .route,
+  .agenda {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .shipment > svg {
+    max-height: 172px;
+  }
+
+  .plan {
+    max-height: 210px;
+  }
+}

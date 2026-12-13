@@ -1,0 +1,49 @@
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 18px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.switch strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.switch > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--linen);
+}
+
+.switch[role] button {
+  min-height: 44px;
+  padding: 6px clamp(6px, 1.3vw, 18px);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.switch button:hover {
+  background: var(--bone);
+}
+
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+
+@media (max-width: 640px) {
+  .switch > div {
+    width: 100%;
+  }
+}

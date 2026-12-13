@@ -1,25 +1,31 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { ApplicationDemoHero } from "./application-demo";
-import { SiteReportExample } from "./site-report-example";
+import type { ReactNode } from "react";
+import { ApplicationDemoHero, TimeSummary } from "./application-demo";
+import { StructuredApplicationExample } from "./application-examples";
 import { applicationCategories, applications, photos, processSteps } from "./cinematic-content";
 import { ApplicationCard } from "./cinematic-home";
 import { MarketingShell } from "./marketing-page";
 import { QuoteExample } from "./quote-example";
 import quoteStyles from "./quote-example.module.css";
 import { marketingConfig } from "./site-config";
+import { SiteReportExample } from "./site-report-example";
 import s from "./cinematic.module.css";
 
-const directoryImageSizes = "(max-width: 523px) calc(100vw - 44px), (max-width: 580px) 92vw, (max-width: 1310px) 30vw, 391px";
-const detailImageSizes = "(max-width: 523px) calc(100vw - 44px), (max-width: 1904px) 92vw, calc(100vw - 160px)";
+function directoryImageSizes(first: boolean, category: string) {
+  const mobile = "(max-width: 580px) calc(100vw - 44px)";
+  if (category === "werf") return `${mobile}, (max-width: 1059px) 46vw, (max-width: 1310px) 23vw, 290px`;
+  return `${mobile}, (max-width: 900px) ${first ? 92 : 46}vw, (max-width: 1310px) 30vw, 391px`;
+}
+
 const quoteImageSizes = "(max-width: 590px) calc(100vw - 44px), (max-width: 800px) 93vw, (max-width: 1280px) 48vw, 592px";
 
-export function MarketingIntro({ title, description, image, back }: {
+export function MarketingIntro({ title, description, image, back, children }: {
   title: string;
   description: string;
   image?: string;
   back?: { href: string; label: string };
+  children?: ReactNode;
 }) {
   return (
     <>
@@ -27,6 +33,7 @@ export function MarketingIntro({ title, description, image, back }: {
         {back && <Link className={s.breadcrumb} href={back.href}><ArrowLeft size={14} aria-hidden="true" />{back.label}</Link>}
         <h1>{title}</h1>
         <p>{description}</p>
+        {children}
       </div>
       {image && <img className={s.subpagePhoto} src={image} alt="" fetchPriority="high" />}
     </>
@@ -54,56 +61,60 @@ export function ProcessPage() {
 export function ApplicationsPage() {
   return (
     <MarketingShell>
-      <MarketingIntro title="AI op kantoor en op de werf." description="Van een offerte voorbereiden tot leverbonnen nakijken. Ontdek welke terugkerende taken we kunnen automatiseren voor bouwbedrijven." />
+      <div className={s.directoryIntro}>
+        <MarketingIntro title="AI voor bouwbedrijven" description="Ontdek tien taken die Nauvi kan overnemen. De tijden hieronder zijn voorbeelden. Kies een taak en bereken de tijdwinst voor je eigen team.">
+          <nav aria-label="Kies een categorie">
+            {applicationCategories.map(({ id, label }) => <a key={id} href={`#${id}`}>{label}</a>)}
+          </nav>
+        </MarketingIntro>
+      </div>
       <div className={s.applicationDirectory}>
         {applicationCategories.map(({ label, id }) => (
-            <section id={id} key={id} aria-labelledby={`${id}-title`}>
-              <h2 id={`${id}-title`}>{label}</h2>
-              <div className={s.directoryGrid}>
-                {applications.filter(application => application.category === label).map(application => (
-                  <ApplicationCard key={application.slug} application={application} sizes={directoryImageSizes} />
-                ))}
-              </div>
-            </section>
+          <section id={id} key={id} aria-labelledby={`${id}-title`}>
+            <h2 id={`${id}-title`}>{label}</h2>
+            <div className={s.directoryGrid}>
+              {applications.filter(application => application.category === label).map((application, index) => (
+                <ApplicationCard
+                  key={application.slug}
+                  application={application}
+                  sizes={directoryImageSizes(index === 0, id)}
+                  eager={id === "aanvragen"}
+                >
+                  <TimeSummary slug={application.slug} />
+                </ApplicationCard>
+              ))}
+            </div>
+          </section>
         ))}
+        <section className={s.directoryLinks} aria-labelledby="applications-examples">
+          <h2 id="applications-examples">Zelf aan de slag</h2>
+          <p>Download een Word-sjabloon voor je volgende werfrondgang of reken een offerte na in Excel.</p>
+          <div>
+            <Link className={s.darkButton} href="/toepassingen/werfverslagen-maken#voorbeeld">Bekijk een ingevuld werfverslag <ArrowRight size={15} aria-hidden="true" /></Link>
+            <Link className={s.darkButton} href="/toepassingen/offertes-voorbereiden#voorbeeld">Bekijk de conceptofferte <ArrowRight size={15} aria-hidden="true" /></Link>
+          </div>
+        </section>
       </div>
     </MarketingShell>
   );
 }
 
 export function ApplicationDetail({ application }: { application: typeof applications[number] }) {
-  if (application.slug === "werfverslagen-maken") {
-    return (
-      <MarketingShell>
-        <ApplicationDemoHero {...application} />
-        <SiteReportExample related={{ href: "/toepassingen/offertes-voorbereiden#voorbeeld", label: "Bekijk het offertevoorbeeld" }} />
-      </MarketingShell>
-    );
-  }
-
-  if (application.slug === "offertes-voorbereiden") {
-    return (
-      <MarketingShell>
-        <ApplicationDemoHero {...application} className={quoteStyles.hero} imageSizes={quoteImageSizes} />
-        <QuoteExample />
-      </MarketingShell>
-    );
-  }
+  const { slug } = application;
+  const quote = slug === "offertes-voorbereiden";
 
   return (
     <MarketingShell>
-      <MarketingIntro title={application.title} description={application.description} back={{ href: "/toepassingen", label: "Alle toepassingen" }} />
-      <div className={`${s.subpagePhoto} ${s.applicationDetailPhoto}`}>
-        <Image src={application.image} alt="" fill sizes={detailImageSizes} loading="eager" fetchPriority="high" />
-      </div>
-      <section className={s.detailSection} aria-labelledby="result-heading">
-        <div><h2 id="result-heading">Wat je team terugkrijgt.</h2></div>
-        <div>
-          <p>{application.result}</p>
-          <p>We spreken vooraf af welke informatie de agent mag gebruiken en welke stap bij je team blijft.</p>
-          <Link className={s.darkButton} href="/werkwijze">Zo pakken we het aan <ArrowRight size={15} aria-hidden="true" /></Link>
-        </div>
-      </section>
+      <ApplicationDemoHero
+        {...application}
+        className={quote ? quoteStyles.hero : undefined}
+        imageSizes={quote ? quoteImageSizes : undefined}
+      />
+      {slug === "werfverslagen-maken"
+        ? <SiteReportExample related={{ href: "/toepassingen/offertes-voorbereiden#voorbeeld", label: "Bekijk het offertevoorbeeld" }} />
+        : slug === "offertes-voorbereiden"
+          ? <QuoteExample />
+          : <StructuredApplicationExample slug={slug} />}
     </MarketingShell>
   );
 }

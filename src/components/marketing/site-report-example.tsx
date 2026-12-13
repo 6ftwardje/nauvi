@@ -14,7 +14,7 @@ export function SiteReportExample({ related = { href: "/toepassingen/offertes-vo
 
   return (
     <DemoFrame
-      detailed
+      slug="werfverslagen-maken"
       title="Een werfverslag maken uit spraak en foto’s"
       intro="Na de rondgang spreekt de ploeg op renovatiewerf Parklaan een update in. Bekijk hoe twee foto’s en één spraakbericht in een conceptverslag terechtkomen."
       sources={

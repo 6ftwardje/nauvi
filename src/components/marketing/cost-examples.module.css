@@ -1,0 +1,280 @@
+.ledger,
+.invoices,
+.chart,
+.verdict {
+  font-variant-numeric: tabular-nums;
+}
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: end;
+}
+
+.ledger :is(th, td) {
+  padding: 12px 0 12px 12px;
+  text-align: end;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.ledger th:first-child {
+  padding-left: 0;
+  text-align: start;
+}
+
+.ledger thead th {
+  padding-block: 4px;
+  color: var(--label);
+  font-size: 14px;
+}
+
+.ledger tbody tr,
+.ledger tfoot tr {
+  border-top: 1px solid var(--border);
+}
+
+.ledger tfoot :is(th, td) {
+  font-weight: 650;
+  font-size: clamp(16px, 1.6vw, 21px);
+}
+
+.ledger small,
+.lines small,
+.invoices .invoiceInfo {
+  display: block;
+  margin-top: 3px;
+  color: var(--label);
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.transport {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 144px;
+}
+
+.transport span {
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.transport input {
+  padding: 8px 10px 8px 26px;
+  min-width: 0;
+  min-height: 44px;
+  font-size: 16px;
+  text-align: end;
+  border-color: var(--border-strong);
+}
+
+.transport input[aria-invalid] {
+  border-color: #9c3e22;
+}
+
+.verdict,
+.message {
+  padding: clamp(13px, 2vw, 22px);
+  border-radius: 9px;
+  background: var(--accent-tint);
+  color: #173b70;
+  line-height: 1.6;
+}
+
+.invoices {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(22px, 4vw, 48px);
+}
+
+.invoices > section + section {
+  border-inline-start: 1px solid var(--border);
+  padding-inline-start: clamp(22px, 4vw, 48px);
+}
+
+.lines {
+  margin: 10px 0;
+}
+
+.lines > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px 10px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.lines > div:last-child {
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+.lines dd {
+  margin: 0;
+}
+
+.lines > div:last-child dd {
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.25;
+}
+
+.invoices .invoiceInfo {
+  margin-bottom: 15px;
+}
+
+.message {
+  margin-block: 16px 6px;
+  background: var(--linen);
+  color: var(--ink);
+}
+
+.message strong {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-weight: 600;
+}
+
+.message p span {
+  white-space: nowrap;
+}
+
+.invoices .message p,
+.chart figcaption + .barTitle {
+  margin-top: 10px;
+}
+
+.chart {
+  margin: 6px 0;
+  padding: clamp(13px, 2vw, 24px);
+  border-radius: 10px;
+  background: var(--linen);
+}
+
+.barTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-top: 16px;
+}
+
+.barTitle strong {
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.track {
+  margin-top: 6px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--label);
+}
+
+.track:has(div) {
+  background: var(--border);
+}
+
+.track div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .track div {
+    transition: width .25s ease-out;
+  }
+}
+
+.chart .track + p {
+  margin-top: 16px;
+  max-width: none;
+  font-size: 15px;
+}
+
+.references {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+@media (max-width: 830px) {
+  .invoices {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .invoices > section + section {
+    border: 0;
+    border-top: 1px solid var(--border);
+    padding: 20px 0 0;
+  }
+}
+
+@media (max-width: 660px) {
+  .ledger,
+  .ledger :is(thead, tbody, tfoot) {
+    display: block;
+  }
+
+  .ledger tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 10px;
+    align-items: center;
+    padding-block: 11px;
+  }
+
+  .costs tr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 4px;
+  }
+
+  .ledger thead tr {
+    padding-top: 0;
+  }
+
+  .ledger tr :is(th, td) {
+    padding: 0;
+    font-size: 14px;
+    text-align: start;
+  }
+
+  .ledger tr :last-child:is(td, th) {
+    text-align: end;
+  }
+
+  .ledger tr th:first-child {
+    grid-column: 1 / -1;
+    color: var(--label);
+  }
+
+  .ledger thead th:first-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+
+  .ledger tr td {
+    overflow-wrap: anywhere;
+  }
+
+  .costs tr :nth-child(3) {
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .costs tr :is(th, td) {
+    font-size: 13px;
+  }
+}
