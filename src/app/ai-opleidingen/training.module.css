@@ -1,0 +1,75 @@
+.hero {
+  --demo-width: var(--chapter-width);
+  --demo-edge: var(--edge);
+  --demo-hero-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  --demo-hero-title-size: clamp(46px, 5vw, 72px);
+  --demo-hero-image-ratio: 1.6;
+}
+
+.hero img.teamPhoto {
+  object-position: 70% center;
+}
+
+.learning {
+  padding-block: clamp(34px, 5.2vw, 72px);
+}
+
+.learningOutcomes {
+  display: grid;
+  gap: 24px;
+}
+
+.learningOutcomes > div + div {
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.exercise {
+  gap: clamp(22px, 3.2vw, 43px);
+  padding-block: 0 clamp(35px, 5vw, 72px);
+}
+
+.messages {
+  gap: clamp(14px, 2.5vw, 32px);
+}
+
+.message {
+  display: grid;
+  align-content: start;
+  gap: 13px;
+  padding: clamp(17px, 3vw, 34px);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--linen);
+}
+
+.messages .message h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(20px, 2vw, 26px);
+}
+
+.message blockquote {
+  max-width: 56ch;
+  margin: 0;
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+
+.draft {
+  background: var(--accent-tint);
+}
+
+.review {
+  display: grid;
+  gap: 13px;
+}
+
+.closing {
+  border-top: 1px solid var(--border);
+  padding-block: clamp(32px, 5.5vw, 78px) clamp(55px, 8vw, 105px);
+}
+
+.closing a {
+  margin-top: 18px;
+}

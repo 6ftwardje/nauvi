@@ -21,6 +21,8 @@ export const agentPhotos = {
 export const applications = [
   {
     slug: "offertes-voorbereiden",
+    menuLabel: "Offertes voorbereiden",
+    menuOrder: 2,
     title: "Offertes voorbereiden",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-quotation-preparation.webp",
@@ -32,6 +34,8 @@ export const applications = [
   },
   {
     slug: "werfverslagen-maken",
+    menuLabel: "Werfverslagen maken",
+    menuOrder: 4,
     title: "Van spraakbericht naar werfverslag",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-voice-to-report.webp",
@@ -43,6 +47,8 @@ export const applications = [
   },
   {
     slug: "leveranciers-vergelijken",
+    menuLabel: "Leveranciers vergelijken",
+    menuOrder: 8,
     title: "Offertes van leveranciers vergelijken",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-supplier-comparison.webp",
@@ -54,6 +60,8 @@ export const applications = [
   },
   {
     slug: "aanvragen-verwerken",
+    menuLabel: "Aanvragen verwerken",
+    menuOrder: 1,
     title: "Van aanvraag naar dossier",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-project-dossier.webp",
@@ -65,6 +73,8 @@ export const applications = [
   },
   {
     slug: "leverbonnen-verwerken",
+    menuLabel: "Leverbonnen verwerken",
+    menuOrder: 5,
     title: "Leverbonnen verwerken per werf",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-delivery-notes.webp",
@@ -76,6 +86,8 @@ export const applications = [
   },
   {
     slug: "facturen-opvolgen",
+    menuLabel: "Facturen opvolgen",
+    menuOrder: 9,
     title: "Facturen voorbereiden en opvolgen",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-invoice-processing.webp",
@@ -87,6 +99,8 @@ export const applications = [
   },
   {
     slug: "offertes-opvolgen",
+    menuLabel: "Offertes opvolgen",
+    menuOrder: 3,
     title: "Openstaande offertes opvolgen",
     category: "Aanvragen & offertes",
     image: "/marketing/solutions/solution-quotation-followup.webp",
@@ -98,6 +112,8 @@ export const applications = [
   },
   {
     slug: "meerwerken-signaleren",
+    menuLabel: "Meerwerken signaleren",
+    menuOrder: 6,
     title: "Mogelijke meerwerken signaleren",
     category: "Werf & planning",
     image: "/marketing/cinematic/meerwerken.webp",
@@ -109,6 +125,8 @@ export const applications = [
   },
   {
     slug: "werfplanning-ondersteunen",
+    menuLabel: "Werfplanning controleren",
+    menuOrder: 7,
     title: "Conflicten in de werfplanning signaleren",
     category: "Werf & planning",
     image: "/marketing/solutions/solution-planning-conflicts.webp",
@@ -120,6 +138,8 @@ export const applications = [
   },
   {
     slug: "werfmarges-bewaken",
+    menuLabel: "Werfmarges bewaken",
+    menuOrder: 10,
     title: "Werfmarges bewaken",
     category: "Kosten & facturatie",
     image: "/marketing/solutions/solution-site-margins.webp",
@@ -153,6 +173,12 @@ export const applicationCategories = [
     text: "Vergelijk leveranciers en bereid facturen voor vanuit goedgekeurde prestaties.",
   },
 ];
+
+// Only the navigation follows the workflow order. The carousel keeps its editorial order.
+export const taskGroups = applicationCategories.map(group => ({
+  ...group,
+  tasks: applications.filter(task => task.category === group.label).sort((a, b) => a.menuOrder - b.menuOrder),
+}));
 
 export const processSteps = [
   {

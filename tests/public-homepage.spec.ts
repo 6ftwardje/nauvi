@@ -6,10 +6,32 @@ test("Nauvi keeps its public homepage free of login links", async ({ page }) => 
   await expect(page.getByRole("banner").getByRole("link", { name: "Nauvi startpagina" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Geef het werk dat blijft liggen uit handen.");
   await expect(page.locator('a[href="/app"]')).toHaveCount(0);
-  await expect(page.getByRole("banner").getByRole("button", { name: "Maak je bedrijf toekomstklaar", exact: true })).toBeVisible();
+  await expect(page.getByRole("banner").getByRole("button", { name: "Plan een kennismaking", exact: true })).toBeVisible();
   const hero = page.getByRole("region", { name: "Geef het werk dat blijft liggen uit handen." });
   await expect(hero.getByRole("button")).toHaveCount(0);
   await expect(hero.getByRole("link", { name: "Ontdek Nauvi" })).toHaveAttribute("href", "/platform");
+});
+
+test("the public landing page keeps the live chapters and carousel", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Alles weigeren" }).click();
+  expect(await page.locator("main > section").evaluateAll(sections => sections.map(section => section.id))).toEqual([
+    "", "integraties", "services", "dienstverlening", "", "ai-agents", "toepassingen", "vragen", "waarom-nu",
+  ]);
+  await expect(page.locator("#vragen details")).toHaveCount(8);
+  await expect(page.locator('header a[data-current="true"]')).toHaveAttribute("href", "/toepassingen");
+  await expect(page.getByRole("button", { name: "Vraag het aan Nauvi" })).toHaveCount(0);
+  const cards = page.locator("#application-carousel > a");
+  await expect(cards).toHaveCount(10);
+  await expect(cards.first()).toHaveAttribute("href", "/toepassingen/offertes-voorbereiden");
+  await expect(cards.nth(1)).toHaveAttribute("href", "/toepassingen/werfverslagen-maken");
+  const back = page.getByRole("button", { name: "Vorige toepassing" });
+  await expect(back).toBeDisabled();
+  await page.getByRole("button", { name: "Volgende toepassing" }).click();
+  await expect(back).toBeEnabled();
+  await back.click();
+  await expect(back).toBeDisabled();
 });
 
 test("login redirects to Synaps and forwards only invitation parameters", async ({ request }) => {
@@ -104,25 +126,79 @@ test("the quote example traces prices to their source and offers downloads", asy
   await expect(page.getByRole("heading", { name: "Wat je team controleert" })).toBeVisible();
 });
 
-test("desktop hover switches between the solutions and company menus, and Escape dismisses the menu", async ({ page }) => {
+test("desktop menu switches on hover and restores keyboard focus on Escape", async ({ page }) => {
   await page.goto("/");
   const header = page.getByRole("banner");
-  const trigger = header.getByRole("button", { name: "Meer over Nauvi" });
-  const solutions = header.getByRole("button", { name: "Oplossingen", exact: true });
-  await solutions.hover();
-  await expect(solutions).toHaveAttribute("aria-expanded", "true");
-  await expect(header.getByRole("link", { name: /^Nauvi Agents/ })).toHaveAttribute("href", "/agents");
-  await header.getByRole("link", { name: "Over Nauvi", exact: true }).hover();
+  const trigger = header.getByRole("button", { name: "Toepassingen", exact: true });
+  const services = header.getByRole("button", { name: "Diensten", exact: true });
+  await services.hover();
+  await expect(services).toHaveAttribute("aria-expanded", "true");
+  await expect(header.getByRole("link", { name: "AI-agents & automatisering" })).toHaveAttribute("href", "/agents");
+  await trigger.hover();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
-  await expect(solutions).toHaveAttribute("aria-expanded", "false");
-  const menu = header.locator("#nav-menu-over");
-  await expect(menu.getByRole("link", { name: /Werken bij Nauvi/ }).first()).toBeVisible();
-  const width = await menu.evaluate(element => element.getBoundingClientRect().width);
-  expect(width).toBe(await page.evaluate(() => document.documentElement.clientWidth));
-  await trigger.focus();
+  await expect(services).toHaveAttribute("aria-expanded", "false");
+  const menu = header.locator("#nav-menu-toepassingen");
+  await expect(menu.locator('a[href^="/toepassingen/"]')).toHaveCount(10);
+  expect(await menu.evaluate(element => element.clientWidth)).toBe(await page.evaluate(() => document.documentElement.clientWidth));
+  await trigger.press("ArrowDown");
+  await expect(menu.getByRole("link", { name: "Alle 10 toepassingen" })).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toBeFocused();
+  await trigger.press("Enter");
+  await expect(menu).toBeVisible();
+  await trigger.press("Space");
+  await expect(menu).toBeHidden();
+  await trigger.press("ArrowDown");
+  await expect(menu.getByRole("link", { name: "Alle 10 toepassingen" })).toBeFocused();
+  await page.mouse.click(10, 530);
+  await expect(menu).toBeHidden();
+});
+
+test("desktop menus animate one uninterrupted surface on open, switch and close", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Alles weigeren" }).click();
+  const surface = page.locator('#primary-nav > [aria-hidden="true"]');
+  const changes = await surface.evaluateHandle(element => {
+    const events: string[] = [];
+    element.addEventListener("transitionend", event => {
+      if (event instanceof TransitionEvent && event.propertyName === "clip-path") {
+        events.push(getComputedStyle(element).opacity);
+      }
+    });
+    return events;
+  });
+  const tasks = page.locator("#nav-trigger-toepassingen");
+  await tasks.hover();
+  await expect.poll(() => changes.jsonValue()).toEqual(["1"]);
+  await page.locator("#nav-trigger-diensten").hover();
+  await expect.poll(() => changes.jsonValue()).toEqual(["1", "1"]);
+  await expect(page.locator("#nav-menu-toepassingen")).toHaveAttribute("inert", "");
+  await page.mouse.move(50, 620);
+  await expect.poll(() => changes.jsonValue()).toEqual(["1", "1", "0"]);
+  await expect(surface).toBeHidden();
+  await changes.dispose();
+});
+
+test("mobile menu switching reveals the start of the new group after scrolling", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Alles weigeren" }).click();
+  const header = page.getByRole("banner");
+  const booking = header.getByRole("button", { name: "Plan een kennismaking" });
+  await expect(booking).toBeHidden();
+  await header.getByRole("button", { name: "Menu openen" }).click();
+  await page.locator("#nav-trigger-toepassingen").click();
+  await page.locator("#nav-menu-toepassingen").getByText("Werfmarges bewaken").scrollIntoViewIfNeeded();
+  await page.locator("#nav-trigger-diensten").click();
+  await expect(page.locator("#nav-trigger-toepassingen")).toBeInViewport({ ratio: 1 });
+  await expect(header.getByText("Een taak kiezen")).toBeInViewport({ ratio: 1 });
+  await booking.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(header.getByRole("button", { name: "Menu openen" })).toBeFocused();
 });
 
 test("application tabs keep their selection until a click or key activates another", async ({ page }) => {
@@ -163,9 +239,12 @@ test("the mobile navigation opens the careers page and the vacancies section", a
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("button", { name: "Menu openen" }).click();
-  const menu = page.getByRole("navigation", { name: "Mobiele hoofdnavigatie" });
+  const menu = page.getByRole("navigation", { name: "Hoofdnavigatie" });
   await expect(menu.getByRole("link", { name: /inloggen|login/i })).toHaveCount(0);
-  await menu.getByRole("link", { name: "Werken bij Nauvi" }).click();
+  await menu.getByRole("link", { name: "Over Nauvi" }).click();
+  await expect(page).toHaveURL(/\/over-nauvi$/);
+  await page.getByRole("button", { name: "Alles weigeren" }).click();
+  await page.getByRole("contentinfo").getByRole("link", { name: "Werken bij Nauvi" }).click();
   await expect(page).toHaveURL(/\/careers$/);
   await expect(page.getByRole("heading", { level: 1, name: "Werken bij Nauvi" })).toBeVisible();
   await page.getByRole("link", { name: "Bekijk de vacatures" }).click();

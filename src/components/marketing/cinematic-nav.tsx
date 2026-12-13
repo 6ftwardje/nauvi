@@ -1,83 +1,120 @@
 "use client";
 
 import { FlowButton } from "@/components/ui/flow-button";
+import { animate } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type ComponentProps, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { NauviWordmark } from "./nauvi-brand";
-import { agentPhotos, applicationCategories, photos } from "./cinematic-content";
-import cookieStyles from "./cookie-consent.module.css";
+import { applicationCategories, applications, taskGroups } from "./cinematic-content";
+import { spanplafonds } from "./case-links";
 import s from "./cinematic.module.css";
+import cookieStyles from "./cookie-consent.module.css";
 
-const solutions = [
-  { label: "Company Brain", href: "/platform", description: "De kennis van je bedrijf op één plek" },
-  { label: "Nauvi Agents", href: "/agents", description: "AI-agents voor kantoor en werf" },
+const services = [
+  { title: "Een taak kiezen", links: [
+    { label: "AI-advies", href: "/werkwijze#advies" },
+    { label: "Onze werkwijze", href: "/werkwijze" },
+  ] },
+  { title: "Werk uit handen geven", links: [
+    { label: "AI-agents & automatisering", href: "/agents" },
+    { label: "Bedrijfskennis doorzoeken", href: "/platform" },
+    { label: "Koppelingen op maat", href: "/platform#koppelingen" },
+  ] },
+  { title: "Zelf aan de slag", links: [
+    { label: "AI-opleidingen", href: "/ai-opleidingen" },
+    { label: "Probeer de demo", href: "/platform#mogelijkheden" },
+  ] },
 ];
 
-const navigation = [
-  {
-    id: "oplossingen", label: "Oplossingen", href: null,
-    links: [
-      ...solutions,
-      { label: "Interactieve demo", href: "/platform#mogelijkheden", description: "Van bedrijfskennis naar uitgevoerd werk" },
-      { label: "Koppelingen", href: "/platform#koppelingen", description: "Aansluiten op de tools van je team" },
-    ],
-    features: [
-      { image: "/marketing/cinematic/company-brain-nav.webp", title: "Bekijk Company Brain", href: "/platform" },
-      { image: agentPhotos.estimation, title: "Bekijk Nauvi Agents", href: "/agents" },
-    ],
-  },
-  {
-    id: "toepassingen", label: "Toepassingen", href: "/toepassingen",
-    links: applicationCategories.map(({ id, label, text }) => ({ label, href: `/toepassingen#${id}`, description: text })),
-    features: [{ image: photos.site, title: "Van spraakbericht naar werfverslag", href: "/toepassingen/werfverslagen-maken" }],
-  },
-  { id: "services", label: "Services", href: "/#services" },
-  {
-    id: "over", label: "Over Nauvi", href: "/over-nauvi",
-    links: [
-      { label: "Over ons", href: "/over-nauvi", description: "Leer Nauvi kennen" },
-      { label: "Werken bij Nauvi", href: "/careers", description: "Bouw mee aan AI voor het dagelijkse werk" },
-      { label: "Contact", href: "/contact", description: "Plan een kennismaking of stuur een mail" },
-    ],
-    features: [
-      { image: photos.team, title: "Leer Nauvi kennen", href: "/over-nauvi" },
-      { image: photos.handover, title: "Werken bij Nauvi", href: "/careers" },
-    ],
-  },
-  { id: "werkwijze", label: "Werkwijze", href: "/werkwijze" },
+const dropdowns = [
+  { id: "toepassingen", label: "Toepassingen" },
+  { id: "diensten", label: "Diensten" },
 ];
 
+const navLinks = [
+  ...(spanplafonds.status === "published" ? [{ label: "Cases", href: "/cases" }] : []),
+  { label: "Werkwijze", href: "/werkwijze" },
+  { label: "Over Nauvi", href: "/over-nauvi" },
+  { label: "Contact", href: "/contact" },
+];
+
+const allTasks = `Alle ${applications.length} toepassingen`;
 const announcements = [
   { title: "AI voor bouwbedrijven", action: "Bekijk de voorbeelden", href: "/toepassingen" },
   { title: "Nauvi Company Brain", action: "Ontdek het platform", href: "/platform" },
 ];
 
+const demo = { title: "Je bedrijfskennis doorzoeken", action: "Probeer de demo", href: "/platform#bedrijfskennis" };
+
+function MenuContent({ tasks, pathname }: { tasks: boolean; pathname: string }) {
+  if (!tasks) return (
+    <div className={s.menuGroups}>
+      {services.map(group => <div key={group.title}>
+        <strong className={s.menuHeading}>{group.title}</strong>
+        {group.links.map(({ href, label }) => <MenuLink key={href} href={href} prefetch={false} className={s.menuItem} aria-current={pathname === href ? "page" : undefined}>
+          {label}<ArrowRight size={16} aria-hidden="true" />
+        </MenuLink>)}
+      </div>)}
+    </div>
+  );
+
+  return (
+    <div className={s.taskMenu}>
+      <Link className={s.menuAll} href="/toepassingen" prefetch={false}>{allTasks} <ArrowRight size={16} aria-hidden="true" /></Link>
+      <div className={s.menuGroups}>
+        {taskGroups.map(group => <div key={group.id}>
+          <a className={s.menuHeading} href={`/toepassingen#${group.id}`}>{group.label}<ArrowRight size={19} aria-hidden="true" /></a>
+          {group.tasks.map(({ slug, menuLabel }) => {
+            const href = `/toepassingen/${slug}`;
+            return <Link key={slug} href={href} prefetch={false} aria-current={pathname === href ? "page" : undefined} className={s.menuItem}>
+              {menuLabel}<ArrowRight size={16} aria-hidden="true" />
+            </Link>;
+          })}
+        </div>)}
+      </div>
+      {spanplafonds.status === "published" && (
+        <Link href={spanplafonds.href} prefetch={false} className={s.menuCase}>
+          <Image src={spanplafonds.poster} width={68} height={38} alt="" />
+          Case over spanplafonds · 3 min <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
 type HeaderTone = "overlay" | "dark" | "light";
+
+function MenuLink({ href, prefetch, ...props }: ComponentProps<"a"> & { href: string; prefetch?: boolean }) {
+  return href.includes("#") ? <a href={href} {...props} /> : <Link href={href} prefetch={prefetch} {...props} />;
+}
 
 export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; overlay: boolean }) {
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
+  const home = pathname === "/";
+  const [notice, setNotice] = useState(0);
+  const notices = home ? announcements : [pathname === "/toepassingen" ? demo : announcements[0]];
+  const currentNotice = home ? notice : 0;
+  const [mobile, setMobile] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuReady, setMenuReady] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [tone, setTone] = useState<HeaderTone>(overlay ? "overlay" : "light");
-  const [notice, setNotice] = useState(0);
   const [stripVisible, setStripVisible] = useState(true);
   const [stripReturned, setStripReturned] = useState(false);
   const header = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const strip = useRef<HTMLDivElement>(null);
+  const nav = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const hoverTimer = useRef<number | undefined>(undefined);
+  const hovered = useRef<string | null>(null);
   const focusRequest = useRef<string | null>(null);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    const desktop = window.matchMedia("(min-width: 901px)");
+    const desktop = window.matchMedia("(min-width: 1024px)");
     let scrollFrame = 0;
     let idleTimer: number | undefined;
     let previousY = window.scrollY;
@@ -94,7 +131,8 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
         return top <= navBottom && bottom > navBottom;
       });
       const surfaceTone = surface?.dataset.navTone;
-      setTone(surfaceTone === "overlay" || surfaceTone === "dark" ? surfaceTone : "light");
+      if (surfaceTone === "overlay" && !home && y > stripHeight) setTone("dark");
+      else setTone(surfaceTone === "overlay" || surfaceTone === "dark" ? surfaceTone : "light");
       setStripReturned(returned);
       setStripVisible(y < stripHeight || returned);
     }
@@ -117,33 +155,54 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
 
     const close = () => {
       window.clearTimeout(hoverTimer.current);
+      hovered.current = null;
       focusRequest.current = null;
       setMobileOpen(false);
       setExpanded(null);
     };
+    // Cache both desktop heights before interaction. Switching panels only
+    // changes the CSS target, even mid-transition or after a font resize.
+    const menu = nav.current;
+    const sizes = new ResizeObserver(entries => {
+      for (const entry of entries) {
+        const id = (entry.target as HTMLElement).dataset.dropdown;
+        const height = entry.borderBoxSize[0].blockSize;
+        menu?.style.setProperty(`--${id}-height`, `${height}px`);
+      }
+    });
+    const updateLayout = () => {
+      sizes.disconnect();
+      if (desktop.matches) {
+        menu?.querySelectorAll("[data-dropdown]").forEach(panel => sizes.observe(panel, { box: "border-box" }));
+      }
+      setMobile(!desktop.matches);
+      close();
+    };
     const closeOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !header.current?.contains(event.target)) close();
     };
-    close();
+    updateLayout();
+    setMenuReady(true);
     updateHeader();
     if (window.scrollY >= (strip.current?.offsetHeight ?? 0)) idleTimer = window.setTimeout(revealStrip, 580);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", updateHeader);
     document.addEventListener("pointerdown", closeOutside);
-    desktop.addEventListener("change", close);
+    desktop.addEventListener("change", updateLayout);
     return () => {
       window.clearTimeout(hoverTimer.current);
       window.clearTimeout(idleTimer);
       window.cancelAnimationFrame(scrollFrame);
+      sizes.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateHeader);
       document.removeEventListener("pointerdown", closeOutside);
-      desktop.removeEventListener("change", close);
+      desktop.removeEventListener("change", updateLayout);
     };
-  }, [pathname]);
+  }, [pathname, home]);
 
   useEffect(() => {
-    if (!stripVisible) return;
+    if (!home || !stripVisible) return;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timer = window.setInterval(() => {
       if (!reducedMotion.matches && !document.hidden && !strip.current?.matches(":hover, :focus-within")) {
@@ -151,25 +210,55 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
       }
     }, 6500);
     return () => window.clearInterval(timer);
-  }, [stripVisible]);
+  }, [home, stripVisible]);
 
   useEffect(() => {
     if (expanded && focusRequest.current === expanded) {
       focusRequest.current = null;
-      document.querySelector<HTMLElement>(`#nav-menu-${expanded} a`)?.focus();
+      document.querySelector<HTMLElement>(`#nav-menu-${expanded} a`)?.focus({ preventScroll: mobile });
     }
-  }, [expanded]);
+    const menu = nav.current;
+    if (!mobile || !expanded || !menu || !menu.scrollTop) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      menu.scrollTop = 0;
+      return;
+    }
+
+    // WebKit can cancel a native smooth scroll while the previous accordion
+    // shrinks. Follow its easing until the next heading is back in view.
+    const scroll = animate(menu.scrollTop, 0, {
+      duration: .28,
+      ease: [.25, .75, .25, 1],
+      onUpdate: value => { menu.scrollTop = value; },
+    });
+    const cancel = () => scroll.stop();
+    menu.addEventListener("pointerdown", cancel, { once: true });
+    menu.addEventListener("wheel", cancel, { passive: true, once: true });
+    return () => {
+      cancel();
+      menu.removeEventListener("pointerdown", cancel);
+      menu.removeEventListener("wheel", cancel);
+    };
+  }, [expanded, mobile]);
 
   function closeMenus() {
     window.clearTimeout(hoverTimer.current);
     focusRequest.current = null;
+    hovered.current = null;
     setExpanded(null);
     setMobileOpen(false);
   }
 
   function queueMenu(id: string | null, delay: number) {
     window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setExpanded(id), delay);
+    hoverTimer.current = window.setTimeout(() => {
+      hovered.current = id;
+      setExpanded(id);
+    }, delay);
+  }
+
+  function leaveDropdown(event: React.PointerEvent) {
+    if (!mobileOpen && event.pointerType === "mouse") queueMenu(null, 70);
   }
 
   function book() {
@@ -187,118 +276,97 @@ export function CinematicNav({ onBooking, overlay }: { onBooking: () => void; ov
       data-strip-returned={stripReturned}
       onPointerEnter={() => window.clearTimeout(hoverTimer.current)}
       onPointerLeave={event => {
-        const menu = event.currentTarget.querySelector('[data-open="true"][id]');
-        if (event.pointerType === "mouse" && !menu?.contains(document.activeElement)) queueMenu(null, 140);
+        if (!mobileOpen && event.pointerType === "mouse" && !header.current?.querySelector("[data-dropdown]:focus-within")) queueMenu(null, 140);
       }}
       onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeMenus();
       }}
       onKeyDown={event => {
         if (event.key !== "Escape") return;
-        if (mobileOpen) menuButton.current?.focus();
-        if (expanded) document.getElementById(`nav-trigger-${expanded}`)?.focus();
-        closeMenus();
+        if (expanded) {
+          document.getElementById(`nav-trigger-${expanded}`)?.focus();
+          window.clearTimeout(hoverTimer.current);
+          hovered.current = null;
+          setExpanded(null);
+        } else if (mobileOpen) {
+          menuButton.current?.focus();
+          closeMenus();
+        }
+      }}
+      onClick={event => {
+        if (event.target instanceof Element && event.target.closest("a")) closeMenus();
       }}
     >
-      <div className={s.announcement} ref={strip} inert={!stripVisible} aria-hidden={!stripVisible}>
-        {announcements.map(({ title, action, href }, index) => (
-          <Link key={href} href={href} data-current={notice === index} inert={notice !== index} aria-hidden={notice !== index}>
+      <div className={s.announcement} ref={strip} onPointerEnter={leaveDropdown} inert={!stripVisible} aria-hidden={!stripVisible}>
+        {notices.map(({ title, action, href }, index) => (
+          <MenuLink key={href} href={href} data-current={currentNotice === index} inert={currentNotice !== index} aria-hidden={currentNotice !== index}>
             <span>{title}</span><span>{action} <ArrowRight size={14} aria-hidden="true" /></span>
-          </Link>
+          </MenuLink>
         ))}
       </div>
       <div className={s.headerInner} ref={bar}>
-        <Link className={s.headerLogo} href="/" aria-label="Nauvi startpagina" onClick={closeMenus}><NauviWordmark /></Link>
-        <nav className={s.desktopNav} aria-label="Hoofdnavigatie">
-          {navigation.map(item => (
-            <div className={s.navTrigger} key={item.id} onPointerEnter={event => {
-              if (event.pointerType === "mouse") queueMenu(item.links ? item.id : null, 70);
-            }}>
-              {item.href && <Link href={item.href} onClick={closeMenus}>{item.label}</Link>}
-              {item.links && <button
-                id={`nav-trigger-${item.id}`}
-                className={`${s.navChevron}${item.href ? "" : ` ${s.navLabelButton}`}`}
-                type="button"
-                aria-label={item.href ? (item.id === "over" ? "Meer over Nauvi" : `Meer over ${item.label.toLowerCase()}`) : undefined}
-                aria-expanded={expanded === item.id}
-                aria-controls={`nav-menu-${item.id}`}
-                onClick={() => {
-                  window.clearTimeout(hoverTimer.current);
-                  setExpanded(current => current === item.id ? null : item.id);
-                }}
-                onKeyDown={event => {
-                  if (event.key !== "ArrowDown" && !(event.key === "Tab" && !event.shiftKey && expanded === item.id)) return;
-                  event.preventDefault();
-                  window.clearTimeout(hoverTimer.current);
-                  if (expanded === item.id) {
-                    document.querySelector<HTMLElement>(`#nav-menu-${item.id} a`)?.focus();
-                  } else {
-                    focusRequest.current = item.id;
-                    setExpanded(item.id);
-                  }
-                }}
-              >{!item.href && item.label}<ChevronDown size={15} aria-hidden="true" /></button>}
-            </div>
-          ))}
-        </nav>
-        <div className={s.headerActions}>
-          <FlowButton onClick={book} onDark={tone !== "light" && !expanded} />
-        </div>
-        <button
-          className={s.menuButton}
-          type="button"
-          ref={menuButton}
-          disabled={!mounted}
-          onClick={() => setMobileOpen(current => !current)}
-          aria-expanded={mobileOpen}
-          aria-controls="nauvi-mobile-menu"
-          aria-label={mobileOpen ? "Menu sluiten" : "Menu openen"}
-        >{mobileOpen ? <X size={24} aria-hidden="true" /> : <Menu size={24} aria-hidden="true" />}</button>
-      </div>
-      <div className={s.navSurface} data-open={expanded !== null} onPointerEnter={() => window.clearTimeout(hoverTimer.current)}>
-        {navigation.map(item => item.links && <div
-          key={item.id}
-          className={s.navDropdown}
-          id={`nav-menu-${item.id}`}
-          data-open={expanded === item.id}
-          inert={expanded !== item.id}
-          aria-hidden={expanded !== item.id}
+        <Link className={s.headerLogo} onPointerEnter={leaveDropdown} href="/" aria-label="Nauvi startpagina"><NauviWordmark /></Link>
+        <button type="button" ref={menuButton} className={s.menuButton} disabled={!menuReady}
+          aria-expanded={mobileOpen} aria-controls="primary-nav" aria-label={mobileOpen ? "Menu sluiten" : "Menu openen"}
+          onClick={() => mobileOpen ? closeMenus() : setMobileOpen(true)}>
+          <Menu size={23} aria-hidden="true" /><X size={23} aria-hidden="true" />
+        </button>
+        <nav
+          ref={nav}
+          className={s.primaryNav}
+          id="primary-nav"
+          data-open={mobileOpen}
+          inert={mobile && !mobileOpen}
+          aria-label="Hoofdnavigatie"
+          style={{ "--panel-height": expanded ? `var(--${expanded}-height, 0px)` : "0px" } as CSSProperties}
         >
-          <div className={s.dropdownLinks}>
-            {item.links.map((link, index) => {
-              const MenuLink = link.href.includes("#") ? "a" : Link;
-              return (
-                <MenuLink key={link.href} href={link.href} onClick={closeMenus} aria-current={pathname === link.href ? "page" : undefined} style={{ "--menu-delay": `${index * 48}ms` } as CSSProperties}>
-                  <span>{link.label}<small>{link.description}</small></span><ArrowUpRight size={15} aria-hidden="true" />
-                </MenuLink>
-              );
-            })}
+          <div className={s.navSurface} aria-hidden="true" data-open={Boolean(expanded)} />
+          {dropdowns.map(({ id, label }) => {
+            const open = expanded === id;
+            return (
+              <div key={id} className={s.navTrigger} onPointerEnter={event => {
+                if (event.pointerType === "mouse" && !mobileOpen) queueMenu(id, 70);
+              }}>
+                <button type="button" id={`nav-trigger-${id}`} className={s.navChevron}
+                  onFocus={event => { if (!mobileOpen && !open && event.currentTarget.matches(":focus-visible")) setExpanded(null); }}
+                  aria-expanded={open} aria-controls={`nav-menu-${id}`}
+                  onClick={event => {
+                    window.clearTimeout(hoverTimer.current);
+                    const openedByHover = event.detail > 0 && !mobileOpen && hovered.current === id;
+                    setExpanded(open && !openedByHover ? null : id);
+                    hovered.current = null;
+                  }}
+                  onKeyDown={event => {
+                    if (event.key !== "ArrowDown") return;
+                    event.preventDefault();
+                    window.clearTimeout(hoverTimer.current);
+                    if (open) document.querySelector<HTMLElement>(`#nav-menu-${id} a`)?.focus();
+                    else { focusRequest.current = id; setExpanded(id); }
+                  }}>
+                  {label}<ChevronDown size={15} aria-hidden="true" />
+                </button>
+                <div className={s.navDropdown} id={`nav-menu-${id}`} inert={!open} aria-hidden={!open} data-open={open} data-dropdown={id}
+                  onPointerEnter={() => window.clearTimeout(hoverTimer.current)}>
+                  <div className={s.dropdownBody}>
+                    <MenuContent tasks={id === "toepassingen"} pathname={pathname} />
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          {navLinks.map(({ label, href }) => (
+            <Link key={href} href={href} aria-current={pathname === href || pathname.startsWith(href + "/") ? "page" : undefined}
+              onPointerEnter={leaveDropdown}
+              onFocus={() => { if (!mobileOpen) setExpanded(null); }}>
+              {label}
+            </Link>
+          ))}
+          <div className={s.headerActions} onPointerEnter={leaveDropdown}>
+            <FlowButton text="Plan een kennismaking" onClick={book} onDark={tone !== "light" && !expanded && !mobileOpen} />
           </div>
-          <div className={s.dropdownFeatures} data-count={item.features.length}>
-            {item.features.map(({ image, title, href }) => (
-              <Link key={href} className={s.dropdownFeature} href={href} onClick={closeMenus}>
-                <img src={image} alt="" />
-                <span>{title}<ArrowUpRight size={15} aria-hidden="true" /></span>
-              </Link>
-            ))}
-          </div>
-        </div>)}
+        </nav>
+        <noscript><Link href="/contact">Plan een kennismaking</Link></noscript>
       </div>
-      <nav className={s.mobileMenu} id="nauvi-mobile-menu" aria-label="Mobiele hoofdnavigatie" hidden={!mobileOpen}>
-        {navigation.map(item => item.href ? (
-          <Link href={item.href} key={item.id} onClick={closeMenus}>{item.label}<ArrowUpRight size={19} aria-hidden="true" /></Link>
-        ) : (
-          <div className={s.mobileSolutions} role="group" aria-labelledby="mobile-solutions-label" key={item.id}>
-            <span id="mobile-solutions-label">{item.label}</span>
-            {solutions.map(({ label, href }) => (
-              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>{label}<ArrowUpRight size={19} aria-hidden="true" /></Link>
-            ))}
-          </div>
-        ))}
-        <Link href="/careers" onClick={closeMenus}>Werken bij Nauvi <ArrowUpRight size={19} aria-hidden="true" /></Link>
-        <Link href="/contact" onClick={closeMenus}>Contact <ArrowUpRight size={19} aria-hidden="true" /></Link>
-        <FlowButton onClick={book} />
-      </nav>
     </header>
   );
 }
@@ -315,13 +383,14 @@ export function CinematicFooter({ onBooking, onCookieSettings }: { onBooking: ()
         </div>
         <nav aria-label="Oplossingen">
           <strong>Oplossingen</strong>
-          {solutions.map(({ label, href }) => <Link key={href} href={href}>{label}</Link>)}
+          <Link href="/platform">Company Brain</Link>
+          <Link href="/agents">Nauvi Agents</Link>
           <Link href="/platform#koppelingen">Koppelingen op maat</Link>
           <Link href="/werkwijze">Werkwijze</Link>
         </nav>
         <nav aria-label="Toepassingen">
           <strong>Toepassingen</strong>
-          {navigation[1].links?.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+          {applicationCategories.map(({ id, label }) => <Link key={id} href={`/toepassingen#${id}`}>{label}</Link>)}
         </nav>
         <nav aria-label="Nauvi">
           <strong>Nauvi</strong>

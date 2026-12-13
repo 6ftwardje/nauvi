@@ -44,7 +44,7 @@ export function ProcessPage() {
   return (
     <MarketingShell>
       <MarketingIntro title="Eén taak om mee te beginnen." description="Samen kiezen we terugkerend werk dat je team tijd kost. Daarna bouwen we een agent die de taak volgens jullie afspraken uitvoert." image={photos.team} />
-      <section className={s.detailSection} aria-labelledby="steps-heading">
+      <section className={s.detailSection} id="advies" aria-labelledby="steps-heading">
         <div>
           <h2 id="steps-heading">Van eerste gesprek tot eerste automatisering.</h2>
           <p>We spreken per taak af wat de agent doet, welk werk je team nakijkt en wat het kost.</p>
