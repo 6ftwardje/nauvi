@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="-101.396 -139.652 293.617 293.617" role="img" aria-label="Nauvi star">
+  <style>@media(prefers-color-scheme:dark){#nv1prsma stop:nth-child(4){stop-color:#2F91FF}#nv1prsma stop:nth-child(5){stop-color:#C7DEFF}#nv1prsmc stop{stop-color:#C7DEFF}}</style>
+  <defs><linearGradient id="nv1prsma" x1="0%" y1="45%" x2="100%" y2="55%"><stop offset="0%" stop-color="#2F91FF"/><stop offset="26%" stop-color="#1768E7"/><stop offset="38%" stop-color="#1768E7"/><stop offset="76%" stop-color="#0A347F"/><stop offset="100%" stop-color="#061747"/></linearGradient><radialGradient id="nv1prsmb" cx="3%" cy="54%" r="53%"><stop offset="0%" stop-color="#C7DEFF" stop-opacity="0.22"/><stop offset="38%" stop-color="#2F91FF" stop-opacity="0.95"/><stop offset="64%" stop-color="#2F91FF" stop-opacity="0.15"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient><radialGradient id="nv1prsmc" cx="52%" cy="87%" r="49%"><stop offset="0%" stop-color="#0A347F" stop-opacity="0.78"/><stop offset="100%" stop-color="#0A347F" stop-opacity="0"/></radialGradient><radialGradient id="nv1prsmd" cx="30%" cy="12%" r="52%"><stop offset="0%" stop-color="#2F91FF" stop-opacity="0.85"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient></defs>
+  <g fill-rule="evenodd">
+    <path fill="url(#nv1prsma)" d="M 0 -85 C 12 -21 34 -11 188 0 C 34 11 12 21 0 85 C -12 31 -31 12 -88 0 C -31 -12 -12 -31 0 -85 Z"/>
+    <path fill="url(#nv1prsmb)" d="M 0 -85 C 12 -21 34 -11 188 0 C 34 11 12 21 0 85 C -12 31 -31 12 -88 0 C -31 -12 -12 -31 0 -85 Z"/>
+    <path fill="url(#nv1prsmc)" d="M 0 -85 C 12 -21 34 -11 188 0 C 34 11 12 21 0 85 C -12 31 -31 12 -88 0 C -31 -12 -12 -31 0 -85 Z"/>
+    <path fill="url(#nv1prsmd)" d="M 0 -85 C 12 -21 34 -11 188 0 C 34 11 12 21 0 85 C -12 31 -31 12 -88 0 C -31 -12 -12 -31 0 -85 Z"/>
+  </g>
+</svg>

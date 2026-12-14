@@ -91,7 +91,7 @@ components:
 
 De publieke route `/` volgt het Nauvi Merkboek, versie 3. Witruimte, lichte materialen en regelmatige typografie geven de tekst en productdemonstraties ruimte. De login verwijst naar de zelfstandige Synaps-klantomgeving.
 
-Het woordmerk, de ster en het app-icoon komen ongewijzigd uit de publieke merkbestanden van Nauvi. Houd rondom het woordmerk vrije ruimte ter hoogte van de kleine n. [Woordmerk](https://nauvi.ai/brand/nauvi-logo-primary.svg) · [Ster](https://nauvi.ai/brand/nauvi-star.svg) · [App-icoon](https://nauvi.ai/brand/nauvi-app-icon.png)
+Het woordmerk, de ster en het app-icoon komen ongewijzigd uit de publieke merkbestanden van Nauvi. Houd rondom het woordmerk vrije ruimte ter hoogte van de kleine n. [Woordmerk](https://nauvi.ai/brand/nauvi.svg) · [Ster](https://nauvi.ai/brand/star.svg) · [Favicon](https://nauvi.ai/icons/favicon.svg)
 
 ## Colors
 

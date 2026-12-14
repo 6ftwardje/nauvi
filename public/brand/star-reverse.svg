@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-96 -93 292 186" role="img" aria-label="Nauvi star">
+  <defs><linearGradient id="nv1resa" x1="0%" y1="45%" x2="100%" y2="55%"><stop offset="0%" stop-color="#2F91FF"/><stop offset="26%" stop-color="#1768E7"/><stop offset="38%" stop-color="#1768E7"/><stop offset="76%" stop-color="#2F91FF"/><stop offset="100%" stop-color="#C7DEFF"/></linearGradient><radialGradient id="nv1resb" cx="3%" cy="54%" r="53%"><stop offset="0%" stop-color="#C7DEFF" stop-opacity="0.78"/><stop offset="38%" stop-color="#2F91FF" stop-opacity="0.95"/><stop offset="64%" stop-color="#2F91FF" stop-opacity="0.15"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient><radialGradient id="nv1resc" cx="52%" cy="87%" r="49%"><stop offset="0%" stop-color="#C7DEFF" stop-opacity="0.72"/><stop offset="100%" stop-color="#C7DEFF" stop-opacity="0"/></radialGradient><radialGradient id="nv1resd" cx="30%" cy="12%" r="52%"><stop offset="0%" stop-color="#2F91FF" stop-opacity="0.85"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient></defs>
+  <g fill-rule="evenodd">
+    <path fill="url(#nv1resa)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1resb)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1resc)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1resd)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+  </g>
+</svg>
