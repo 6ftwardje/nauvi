@@ -40,7 +40,7 @@ export function AgentsPage() {
         <img className={s.heroPhoto} src={agentPhotos.hero} alt="" fetchPriority="high" />
         <div className={s.heroInner}>
           <div className={s.heroCopy}>
-            <p className={s.signature}><NauviMark size={25} /> Nauvi Agents</p>
+            <p className={s.signature}><NauviMark size={25} tone="dark" /> Nauvi Agents</p>
             <RevealHeading as="h1" id="agents-heading" lines={["AI-agents voor", "kantoor en werf."]} when="load" />
             <p className={s.heroDescription}>Laat offertes en werfverslagen voorbereiden en leverbonnen verwerken volgens jullie werkwijze. Jij beslist wat je team nakijkt.</p>
             <a className={shared.lightButton} href="#taken">Bekijk wat agents doen <ArrowDown size={15} aria-hidden="true" /></a>

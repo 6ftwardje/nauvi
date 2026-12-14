@@ -376,7 +376,7 @@ export function CinematicFooter({ onBooking, onCookieSettings }: { onBooking: ()
     <footer className={s.footer} id="demo" data-nav-tone="dark">
       <div className={s.footerMain}>
         <div className={s.footerIntro}>
-          <Link href="/" className={s.footerLogo} aria-label="Nauvi startpagina"><NauviWordmark /></Link>
+          <Link href="/" className={s.footerLogo} aria-label="Nauvi startpagina"><NauviWordmark tone="dark" /></Link>
           <p>Welke taak wil jij uit handen geven?</p>
           <button className={s.lightButton} type="button" onClick={onBooking}>Plan een kennismaking <ArrowUpRight size={14} aria-hidden="true" /></button>
           <small>© {new Date().getFullYear()} Nauvi</small>
@@ -402,7 +402,7 @@ export function CinematicFooter({ onBooking, onCookieSettings }: { onBooking: ()
           <button type="button" className={cookieStyles.footerButton} onClick={onCookieSettings}>Cookie-instellingen</button>
         </nav>
       </div>
-      <div className={s.footerWordmark} aria-hidden="true"><NauviWordmark /></div>
+      <div className={s.footerWordmark} aria-hidden="true"><NauviWordmark tone="dark" /></div>
     </footer>
   );
 }

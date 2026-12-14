@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -219.5 1373 473" role="img" aria-label="Nauvi">
+  <defs><linearGradient id="nv1prwa" x1="0%" y1="45%" x2="100%" y2="55%"><stop offset="0%" stop-color="#2F91FF"/><stop offset="26%" stop-color="#1768E7"/><stop offset="38%" stop-color="#1768E7"/><stop offset="76%" stop-color="#0A347F"/><stop offset="100%" stop-color="#061747"/></linearGradient><radialGradient id="nv1prwb" cx="3%" cy="54%" r="53%"><stop offset="0%" stop-color="#C7DEFF" stop-opacity="0.78"/><stop offset="38%" stop-color="#2F91FF" stop-opacity="0.95"/><stop offset="64%" stop-color="#2F91FF" stop-opacity="0.15"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient><radialGradient id="nv1prwc" cx="52%" cy="87%" r="49%"><stop offset="0%" stop-color="#0A347F" stop-opacity="0.78"/><stop offset="100%" stop-color="#0A347F" stop-opacity="0"/></radialGradient><radialGradient id="nv1prwd" cx="30%" cy="12%" r="52%"><stop offset="0%" stop-color="#2F91FF" stop-opacity="0.85"/><stop offset="100%" stop-color="#2F91FF" stop-opacity="0"/></radialGradient></defs>
+  <g fill="#000000" fill-rule="evenodd">
+    <path d="M 1.75 224 Q 0 224 0 222.25 L 0 106 C 0 43.84 52.065 -6 117 -6 C 181.935 -6 234 43.84 234 106 L 234 222.25 Q 234 224 232.25 224 L 177.75 224 Q 176 224 176 222.25 L 176 106 C 176 73.81 149.745 48 117 48 C 84.255 48 58 73.81 58 106 L 58 222.25 Q 58 224 56.25 224 Z"/>
+    <path d="M 524 112 L 524 222.25 Q 524 224 522.25 224 L 468.75 224 Q 467 224 467 222.25 L 467 203 Q 467 199.4 464.2 201.7 C 444.2 218.13 419.5 230 394 230 C 327 230 276 179.6 276 112 C 276 45 331 -6 400 -6 C 470 -6 524 45 524 112 Z M 333.5 112 C 333.5 147.712 362.893 176 400 176 C 437.107 176 466.5 147.712 466.5 112 C 466.5 76.288 437.107 48 400 48 C 362.893 48 333.5 76.288 333.5 112 Z"/>
+    <path d="M 571.75 0 Q 570 0 570 1.75 L 570 118 C 570 180.16 622.065 230 687 230 C 751.935 230 804 180.16 804 118 L 804 1.75 Q 804 0 802.25 0 L 747.75 0 Q 746 0 746 1.75 L 746 118 C 746 150.19 719.745 176 687 176 C 654.255 176 628 150.19 628 118 L 628 1.75 Q 628 0 626.25 0 Z"/>
+    <path d="M 835.4 0 L 896.6 0 Q 898 0 898.538 1.4 L 959.7 160.616 Q 961 164 962.3 160.616 L 1023.462 1.4 Q 1024 0 1025.4 0 L 1086.6 0 Q 1088 0 1087.425 1.4 L 996.575 222.6 Q 996 224 994.6 224 L 927.4 224 Q 926 224 925.425 222.6 L 834.575 1.4 Q 834 0 835.4 0 Z"/>
+    <path d="M 1121.75 0 H 1176.25 Q 1178 0 1178 1.75 V 222.25 Q 1178 224 1176.25 224 H 1121.75 Q 1120 224 1120 222.25 V 1.75 Q 1120 0 1121.75 0 Z"/>
+  </g>
+  <g fill-rule="evenodd" transform="translate(1149 -111)">
+    <path fill="url(#nv1prwa)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1prwb)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1prwc)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+    <path fill="url(#nv1prwd)" d="M 0 -85 C 7 -14 24 -4 188 0 C 24 4 7 14 0 85 C -8 26 -26 8 -88 0 C -26 -8 -8 -26 0 -85 Z"/>
+  </g>
+</svg>

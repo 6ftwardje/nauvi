@@ -38,7 +38,7 @@ export function PlatformPage() {
       <div data-nav-tone="dark" className={s.dark}>
         <section className={s.hero} aria-labelledby="company-brain-heading" data-nav-tone="overlay">
           <BrainField mode="platform">
-            <p className={s.signature}><NauviMark size={25} /> Nauvi Company Brain</p>
+            <p className={s.signature}><NauviMark size={25} tone="dark" /> Nauvi Company Brain</p>
             <RevealHeading as="h1" id="company-brain-heading" lines={["Eén plek voor de kennis van", "je team en je AI-agents."]} when="load" breakClassName={s.desktopBreak} />
           </BrainField>
         </section>
